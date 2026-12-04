@@ -1,0 +1,13 @@
+LIME: Vì sao nên tin dự đoán của mô hình học máy?
+Video Manim minh họa nguyên lý LIME và thực nghiệm tín dụng TỔNG HỢP của nhóm.
+Các biểu đồ thực nghiệm là kết quả của nhóm, không phải số liệu bài báo gốc.
+Giải thích cục bộ không phải bằng chứng nhân quả.
+
+Tài liệu tham khảo:
+Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). “Why Should I Trust You?”:
+Explaining the Predictions of Any Classifier. KDD, 1135–1144.
+https://doi.org/10.1145/2939672.2939778
+Manim Community: https://docs.manim.community/
+
+Hình ảnh tự dựng bằng Manim. Thuyết minh tổng hợp bằng gTTS.
+#fithcmus #machinelearning #ai #ml

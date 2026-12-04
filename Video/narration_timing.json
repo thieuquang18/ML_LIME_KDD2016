@@ -1,0 +1,19 @@
+{
+  "starts": [
+    0.0,
+    33.233333333333334,
+    66.46666666666667,
+    99.7,
+    132.93333333333334,
+    166.16666666666666,
+    199.33333333333334,
+    232.6,
+    267.1,
+    300.3333333333333,
+    338.7,
+    372.6666666666667
+  ],
+  "duration": 406.042643,
+  "method": "Chapter fade-in boundaries measured from supplied video, at 30 fps; original narration and subtitle timing retained.",
+  "narration_sha256": "ae96b7342ef60e30af207d51c64be06b6edeb1ec65140ed253d53bf50e319ba4"
+}

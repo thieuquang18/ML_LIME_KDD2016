@@ -1,0 +1,41 @@
+KỊCH BẢN THUYẾT MINH — LIME (KDD 2016)
+Tài liệu thuyết minh đi kèm mã dựng và phụ đề.
+
+01. Vì sao nên tin mô hình AI?
+Bạn có từng thắc mắc vì sao một ứng dụng nói rằng bạn phù hợp với một sản phẩm, hoặc ngân hàng dự đoán khả năng trả nợ không? Máy học có thể dự đoán rất nhanh, nhưng nếu chỉ hiển thị kết quả, người dùng khó biết có nên tin hay không. Bài báo năm 2016 của Ribeiro và cộng sự đưa ra một ý tưởng rất gần gũi: thay vì xem mô hình như hộp đen hoàn toàn, hãy giải thích điều gì đã khiến nó quyết định như vậy.
+
+02. Một ví dụ kinh tế
+Hãy tưởng tượng ngân hàng muốn dự đoán liệu một khách hàng có khả năng trả nợ hay không. Dữ liệu có thể gồm thu nhập, tỷ lệ nợ, lịch sử trả nợ, thời gian làm việc và khoản tiết kiệm. Mô hình trả về một xác suất, nhưng câu trả lời đó chưa đủ giúp chuyên viên ngân hàng hiểu điều gì đang tác động đến kết quả. Họ cần biết những yếu tố nào đang làm tăng hay giảm dự đoán, và có yếu tố nào vô lý hay không.
+
+03. Độ chính xác chưa đủ
+Vấn đề là một mô hình có thể học những quy luật không khái quát. Trong thí nghiệm, nhóm chủ động tạo mã chiến dịch có tương quan giả rất mạnh với nhãn trong dữ liệu huấn luyện. Mô hình học mã này như thể nó thật sự phản ánh khả năng trả nợ. Khi triển khai ở một chiến dịch khác, quan hệ đó biến mất. Mô hình có thể đạt điểm cao khi kiểm định nhưng giảm chất lượng trong tình huống mới. Đây chính là một lý do cần giải thích dự đoán.
+
+04. LIME là gì?
+LIME là tên viết tắt của một phương pháp giải thích cục bộ. Cục bộ nghĩa là tập trung vào một trường hợp cụ thể, thay vì cố mô tả toàn bộ hành vi của một mô hình phức tạp. Ta không cần mở mô hình để xem các tầng hoặc nhánh bên trong. Ta chỉ cần một cách gửi dữ liệu vào và nhận lại dự đoán. Sau đó, LIME xây dựng một mô hình nhỏ, dễ hiểu, mô phỏng cách mô hình gốc hoạt động gần trường hợp ấy.
+
+05. Bước một: tạo dữ liệu gần x
+Đầu tiên, ta chọn một khách hàng muốn giải thích. Tiếp theo, chương trình tạo thêm nhiều khách hàng giả định có các giá trị gần giống người đó. Ví dụ, thu nhập tăng một chút, tỷ lệ nợ giảm một chút, hoặc mã chiến dịch thay đổi. Các mẫu mới được đưa vào mô hình để lấy xác suất dự đoán. Việc tạo mẫu này chỉ phục vụ việc khám phá hành vi của mô hình, chứ không phải tạo thêm khách hàng thật hay bằng chứng kinh tế.
+
+06. Bước hai: ưu tiên mẫu gần
+Không phải khách hàng giả định nào cũng quan trọng như nhau. Một người gần giống trường hợp ban đầu sẽ có trọng số lớn. Người càng khác xa sẽ được gán trọng số thấp hơn. LIME dùng một hàm gọi là kernel để làm việc này. Nếu vùng lân cận quá nhỏ, giải thích có thể không ổn định vì ít dữ liệu có ích. Nếu vùng quá rộng, giải thích lại có nguy cơ bỏ qua tính chất riêng của người đang được xem xét.
+
+07. Bước ba: giải thích đơn giản
+Từ các cặp dữ liệu mới và dự đoán đã thu được, LIME khớp một mô hình tuyến tính có trọng số. Ta giữ lại một vài yếu tố quan trọng nhất để trình bày cho con người. Các hệ số cho biết chiều hướng tác động lên dự đoán của mô hình gốc ở gần trường hợp đang xét. Đây không phải là bằng chứng rằng thu nhập hay mã chiến dịch gây ra kết quả trong thế giới thực. Nó chỉ mô tả cách mô hình đang suy đoán.
+
+08. Thực nghiệm của nhóm
+Trong đồ án, nhóm tạo một bộ dữ liệu tín dụng mô phỏng. Chúng tôi dùng tám hạt giống ngẫu nhiên, mỗi mô hình Random Forest có sáu mươi lăm cây. Mô hình A học cả sáu biến, bao gồm mã chiến dịch giả. Mô hình B loại mã chiến dịch đó đi. Hai mô hình được kiểm tra ở tập dữ liệu tương tự huấn luyện và tập dữ liệu triển khai có mối liên hệ với mã chiến dịch thay đổi. Mọi dữ liệu đều do chương trình tạo, không có thông tin khách hàng thật.
+
+09. Kết quả đáng chú ý
+Trên tám lần chạy, mô hình A đạt trung bình khoảng chín mươi hai phẩy chín bốn phần trăm trên tập kiểm định. Nhưng khi thử ở dữ liệu triển khai, nó chỉ đạt khoảng sáu mươi tám phẩy sáu mốt phần trăm. Mô hình B khi bỏ biến giả đạt khoảng tám mươi sáu phẩy hai lăm phần trăm kiểm định và tám mươi sáu phẩy bảy sáu phần trăm triển khai. Điều này cho thấy chỉ nhìn một điểm kiểm định cao có thể dẫn đến quyết định sai.
+
+10. LIME phát hiện tín hiệu giả
+Trong 96 trường hợp đã thử, mã chiến dịch nằm trong bốn biến quan trọng nhất ở toàn bộ các trường hợp, và đứng đầu 91 lần. Người phân tích có thể nhìn vào biểu đồ và tự hỏi: tại sao mã chiến dịch lại ảnh hưởng nhiều đến như vậy? Đây là một điểm khởi đầu cho việc kiểm tra dữ liệu, bỏ thông tin không phù hợp và đánh giá lại mô hình. Kết quả này chỉ đúng trên dữ liệu mô phỏng của chúng tôi. Khi áp dụng vào dữ liệu thật, cần kiểm tra lại nhiều trường hợp và độ ổn định giải thích.
+
+11. Điểm mạnh và hạn chế
+Điểm mạnh của LIME là dễ trình bày với người không học công nghệ, đồng thời có thể áp dụng cho nhiều loại mô hình khác nhau. Tuy nhiên, LIME cũng có giới hạn. Kết quả phụ thuộc cách tạo mẫu gần và cách chọn độ rộng kernel. Nó có thể tạo ra các trường hợp giả định thiếu hợp lý. Giải thích ở một khách hàng cũng không bảo đảm đúng ở những người khác. Vì vậy, cần chạy nhiều lần và kiểm tra độ ổn định trước khi dùng kết quả để ra quyết định.
+
+12. Kết luận
+Qua bài báo này, chúng ta thấy học máy không chỉ là đạt độ chính xác thật cao. Trong môi trường kinh tế, một dự đoán cần được hiểu và đánh giá theo mục đích sử dụng. LIME đưa ra một cách đơn giản để hỏi mô hình dựa vào yếu tố nào. Nó hữu ích khi tìm lỗi dữ liệu và hỗ trợ trao đổi giữa chuyên viên nghiệp vụ với người phát triển. Nhưng giải thích chỉ là một bước kiểm tra, không thay thế cho đánh giá đầy đủ. Cảm ơn mọi người đã theo dõi.
+
+TÀI LIỆU THAM KHẢO:
+Ribeiro, M. T., Singh, S., Guestrin, C. (2016). “Why Should I Trust You?” Explaining the Predictions of Any Classifier. KDD 2016. DOI: 10.1145/2939672.2939778.
