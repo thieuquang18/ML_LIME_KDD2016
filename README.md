@@ -19,8 +19,6 @@ Báo cáo chính: [Report.pdf](Report.pdf).
 py -3.13 -m pip install -r requirements.txt
 ```
 
-Không cần tạo virtual environment.
-
 ## 3. Project structure
 
 - Source/: mã nguồn LIME, Text-LIME, SP-LIME.
