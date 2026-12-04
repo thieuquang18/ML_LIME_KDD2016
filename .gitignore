@@ -60,3 +60,5 @@ __pycache__/
 .env
 wandb/
 Manim/media/
+
+/url.txt
