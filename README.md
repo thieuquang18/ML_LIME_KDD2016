@@ -3,8 +3,8 @@
 Repository chứa mã nguồn triển khai LIME, Text-LIME, SP-LIME,
 các thí nghiệm bổ sung, kết quả thực nghiệm và unit tests.
 
-Hai báo cáo PDF và LaTeX vẫn đang được hiệu chỉnh,
-nên không thuộc repository mã nguồn này.
+Báo cáo chính: [Report.pdf](Report.pdf).
+Báo cáo IEEE là tài liệu bổ sung.
 
 ## 1. Requirements
 
@@ -64,7 +64,7 @@ py -3.13 -m pip install -r Manim\manim_requirements.txt
 .\Manim\BUILD_WINDOWS.cmd
 ```
 
-Các file video và audio lớn không được đưa vào repository mã nguồn.
+Các tài sản hỗ trợ dựng video được lưu trong thư mục Video/.
 
 ## 8. Optional W&B
 
@@ -72,4 +72,5 @@ Các file video và audio lớn không được đưa vào repository mã nguồ
 py -3.13 -m pip install wandb
 py -3.13 Source\log_wandb.py
 ```
+
 

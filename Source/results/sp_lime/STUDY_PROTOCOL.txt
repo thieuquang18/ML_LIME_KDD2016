@@ -1,4 +1,4 @@
-ADAPTED USER STUDY (NOT THE ORIGINAL KDD 2016 STUDY)
+﻿ADAPTED USER STUDY (NOT THE ORIGINAL KDD 2016 STUDY)
 Goal: compare perceived helpfulness and model-understanding after seeing 5 LIME
 explanations chosen by SP-LIME (condition A) or random sampling (condition B).
 Participant allocation: alternate anonymous IDs to A/B before presenting packets;
@@ -16,4 +16,5 @@ Use one row per case; case_order=1..5. No simulated responses permitted.
 This test DOES NOT establish actual classifier trustworthiness, human trust
 calibration, ground-truth feature necessity, or replicate the author's setup.
 Comparison is descriptive and participants are independent units of analysis.
-Run: py -3.14 Source\user_study.py analyze
+Run: py -3.13 Source\user_study.py analyze
+

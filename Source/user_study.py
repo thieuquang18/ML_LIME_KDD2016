@@ -1,4 +1,4 @@
-"""Prepare an honest A/B participant protocol; summarize ONLY real entered responses.
+﻿"""Prepare an honest A/B participant protocol; summarize ONLY real entered responses.
 
 No participant results are synthesized. Study uses 5 explanations per condition.
 This is an *adapted usability/trust-perception protocol*, NOT the original KDD
@@ -62,7 +62,7 @@ Use one row per case; case_order=1..5. No simulated responses permitted.
 This test DOES NOT establish actual classifier trustworthiness, human trust
 calibration, ground-truth feature necessity, or replicate the author's setup.
 Comparison is descriptive and participants are independent units of analysis.
-Run: py -3.14 Source\\user_study.py analyze
+Run: py -3.13 Source\\user_study.py analyze
 '''
     (OUT/'STUDY_PROTOCOL.txt').write_text(instructions,encoding='utf-8')
     print('Study materials: '+str(OUT))
@@ -120,3 +120,4 @@ if __name__=='__main__':
     parser.add_argument('action',choices=['prepare','analyze'])
     args=parser.parse_args()
     {'prepare':prepare,'analyze':analyze}[args.action]()
+
