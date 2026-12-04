@@ -28,14 +28,14 @@ FEATURE_NAMES = [
 def make_credit_data(seed, n_train=1050, n_valid=400, n_real=900, strength=.9):
     rng = np.random.default_rng(seed)
 
-    def make(n, shortcut_rate):
+    def make(n, match_probability):
         real_features = rng.normal(size=(n, 5))
         score = (1.35 * real_features[:, 0] - 1.15 * real_features[:, 1]
                  + 1.10 * real_features[:, 2] + .38 * real_features[:, 3]
                  + .55 * real_features[:, 4] + rng.normal(size=n) * .78)
         y = (score > 0).astype(int)
         # Biến giả: liên hệ với y trong tập lịch sử nhưng mất liên hệ khi triển khai.
-        noise = rng.random(n) > shortcut_rate
+        noise = rng.random(n) > match_probability
         shortcut = np.where(noise, 1 - y, y).astype(float)
         return np.column_stack([real_features, shortcut]), y
 
@@ -76,7 +76,7 @@ def run():
         writer = csv.DictWriter(f, fieldnames=list(all_rows[0]))
         writer.writeheader()
         writer.writerows(all_rows)
-    assert reference is not None, "Kh?ng c? d? li?u th?c nghi?m"
+    assert reference is not None, "Không có dữ liệu thực nghiệm"
     Xtr, ytr, Xr, yr, unsafe, safe = reference
     # Một mẫu cố định cho giải thích trực quan; có mặt tất cả 6 đặc trưng.
     x = Xr[15]

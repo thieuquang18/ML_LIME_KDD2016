@@ -19,6 +19,11 @@ from run_experiments import make_credit_data, create_model, OUTPUT
 SEEDS = [7, 17, 27, 37, 47, 57, 67, 77]
 
 
+def defined_stat(values, reducer):
+    finite = [v for v in values if v is not None and np.isfinite(v)]
+    return float(reducer(finite)) if finite else None
+
+
 def run_additional():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     detection, stability, ablation = [], [], []
@@ -35,9 +40,11 @@ def run_additional():
             detection.append({'seed':seed,'case_index':i*4+3,
                               'shortcut_top1':int(np.argmax(v)==5),
                               'shortcut_top4':int(5 in ex.used_features),
-                              'r2':float(ex.fidelity_r2),
+                              'r2':ex.fidelity_r2,
                               'shortcut_coefficient':float(ex.coefficients[5])})
-        # Năm giải thích độc lập cho cùng một trường hợp; so sánh tập top-4.
+        # Năm seed nhiễu khác nhau cho cùng một trường hợp; so sánh tập top-4.
+        # Case 15, seed 2029 cũng có trong detection: hai phân tích không độc lập.
+        # Giữ thiết kế đã công bố; không gộp hai tập thành các quan sát độc lập.
         exps = [explain_tabular(model.predict_proba, Xr[15], Xtr,
                                num_samples=700, kernel_width=1.8,
                                top_k=4, seed=2026+k) for k in range(5)]
@@ -45,7 +52,7 @@ def run_additional():
         pairs = list(itertools.combinations(top_sets, 2))
         mean_jaccard = float(np.mean([len(a&b)/len(a|b) for a,b in pairs]))
         stability.append({'seed':seed,'mean_top4_jaccard':mean_jaccard,
-                          'r2_mean':float(np.mean([e.fidelity_r2 for e in exps]))})
+                          'r2_mean':defined_stat([e.fidelity_r2 for e in exps], np.mean)})
         # Đối chứng: bỏ từng biến hợp lệ nhưng giữ biến giả; so với việc loại bỏ
         # riêng biến giả. Lợi ích do bỏ biến giả không phải mặc nhiên do giảm chiều.
         for dropped in range(5):
@@ -62,8 +69,8 @@ def run_additional():
         'sample_count':len(detection),
         'shortcut_top1_rate':float(np.mean([d['shortcut_top1'] for d in detection])),
         'shortcut_top4_rate':float(np.mean([d['shortcut_top4'] for d in detection])),
-        'local_r2_mean':float(np.mean([d['r2'] for d in detection])),
-        'local_r2_min':float(np.min([d['r2'] for d in detection])),
+        'local_r2_mean':defined_stat([d['r2'] for d in detection], np.mean),
+        'local_r2_min':defined_stat([d['r2'] for d in detection], np.min),
         'top4_jaccard_mean':float(np.mean([d['mean_top4_jaccard'] for d in stability])),
         'legitimate_feature_ablation_acc':float(np.mean([a['deployment_accuracy'] for a in ablation])),
         'n_legitimate_ablation_models':len(ablation),
@@ -78,7 +85,7 @@ def run_additional():
     axes[0].set_ylim(0,105);axes[0].set_ylabel('Tỷ lệ phát hiện (%)')
     for b,v in zip(bars,vals):axes[0].text(b.get_x()+b.get_width()/2,v+2,f'{v:.1f}%',ha='center')
     axes[0].set_title('Nhận diện biến tương quan giả (96 giải thích)')
-    r2s=[d['r2'] for d in detection]
+    r2s=[d['r2'] for d in detection if d['r2'] is not None]
     axes[1].hist(r2s,bins=10,color='#195b84',edgecolor='white')
     axes[1].set_title('Độ trung thành cục bộ R²')
     axes[1].set_xlabel('R² có trọng số'); axes[1].set_ylabel('Số giải thích')

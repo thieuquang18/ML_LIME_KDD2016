@@ -137,6 +137,13 @@ class LIMEExplained(Scene):
         self.play(FadeOut(group), run_time=1.0)
 
     def construct(self):
+        saved = json.loads((RESULTS/'summary.json').read_text(encoding='utf-8-sig'))
+        additional = json.loads((RESULTS/'additional_summary.json').read_text(encoding='utf-8-sig'))
+        means = saved['mean']
+        count = additional['sample_count']
+        detected = round(additional['shortcut_top1_rate'] * count)
+        def pct(key):
+            return f"{means[key] * 100:.2f}".replace('.', ',') + '%'
         self.page(1, 'VÌ SAO NÊN TIN MÔ HÌNH AI?',
                   'LIME: giải thích một kết quả dự đoán',
                   ['Bài báo KDD 2016: Ribeiro, Singh, Guestrin',
@@ -167,15 +174,15 @@ class LIMEExplained(Scene):
                    'Hệ số âm: làm giảm dự đoán lớp đang xét',
                    'Chỉ giữ vài biến quan trọng nhất để dễ hiểu'], 33.2)
         self.page(8, 'THỰC NGHIỆM CỦA NHÓM', 'Dữ liệu tín dụng mô phỏng, không phải dữ liệu thật',
-                  ['8 hạt giống ngẫu nhiên; mỗi mô hình có 65 cây',
+                  [f"{len(saved['seeds'])} hạt giống ngẫu nhiên; mỗi mô hình có {saved['n_trees']} cây",
                    'Mô hình A giữ mã chiến dịch giả',
                    'Mô hình B bỏ mã chiến dịch giả'], 33.2)
         self.page(9, 'KẾT QUẢ ĐÁNG CHÚ Ý', 'Điểm kiểm định cao chưa chắc dùng thật tốt',
-                  ['A: 92,94% kiểm định; 68,61% triển khai',
-                   'Mô hình B: 86,25% kiểm định; 86,76% triển khai',
+                  [f"A: {pct('all_validation_acc')} kiểm định; {pct('all_deployment_acc')} triển khai",
+                   f"Mô hình B: {pct('no_shortcut_validation_acc')} kiểm định; {pct('no_shortcut_deployment_acc')} triển khai",
                    'Chọn mô hình phải xét cả khả năng khái quát'], 33.2)
         self.page(10, 'LIME PHÁT HIỆN TÍN HIỆU GIẢ', 'Một biến nổi bật trong dự đoán cụ thể',
-                  ['Ở 91/96 mẫu, biến giả đứng đầu',
+                  [f'Ở {detected}/{count} mẫu, biến giả đứng đầu',
                    'Điều này giúp đặt câu hỏi về chất lượng dữ liệu',
                    'Giải thích không phải bằng chứng quan hệ nhân quả'], 33.2)
         self.page(11, 'ĐIỂM MẠNH VÀ HẠN CHẾ', 'Biết dùng LIME đúng cách',

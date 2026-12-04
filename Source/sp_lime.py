@@ -21,11 +21,16 @@ def explanation_matrix(explanations: list[dict]) -> tuple[np.ndarray, list[str]]
     col = {word: j for j, word in enumerate(words)}
     W = np.zeros((len(explanations), len(words)), dtype=float)
     for i, e in enumerate(explanations):
+        seen = set()
         for f in e.get('features', []):
+            word = str(f['word']).lower()
+            if word in seen:
+                raise ValueError(f'Duplicate normalized feature in explanation {i}: {word}')
+            seen.add(word)
             value = float(f['weight'])
             if not isfinite(value):
                 raise ValueError('Non-finite coefficient')
-            W[i, col[str(f['word']).lower()]] += abs(value)
+            W[i, col[word]] = abs(value)
     return W, words
 
 
@@ -66,7 +71,7 @@ def greedy_pick(W: np.ndarray, budget: int, I: np.ndarray | None = None) -> tupl
     for _ in range(budget):
         gains = np.where(available, (arr > 0) @ (weights * (~covered)), -1.)
         idx = int(np.argmax(gains))  # tie: earliest original example
-        if gains[idx] <= 1e-12:
+        if gains[idx] <= 0.0:
             break  # |V| <= B in paper, no pointless picks
         result.append(idx)
         available[idx] = False

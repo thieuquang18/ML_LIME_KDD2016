@@ -6,18 +6,10 @@ import os
 import tempfile
 from pathlib import Path
 
-import wandb
-
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-ENTITY = "thieuquang01082006-university-of-science-vnu-hcm"
 PROJECT = "group9_machinelearning"
 GROUP = "LIME_KDD2016"
-
-if not RESULTS.is_dir():
-    raise SystemExit(f"Kh?ng t?m th?y th? m?c k?t qu?: {RESULTS}")
-
-os.environ.setdefault("WANDB_DIR", tempfile.gettempdir())
 
 def numeric_metrics(row):
     metrics = {}
@@ -43,71 +35,92 @@ def flatten_numbers(data, prefix=""):
             output[prefix] = data
     return output
 
-csv_path = RESULTS / "metrics_by_seed.csv"
+def iter_artifact_files(results):
+    """Explicit root-only scope: no Text-LIME/SP-LIME subdirectories or study responses."""
+    allowed = {
+        'summary.json', 'additional_summary.json', 'metrics_by_seed.csv',
+        'lime_explanation.csv', 'sensitivity.csv', 'lime_detection.csv',
+        'lime_stability.csv', 'control_ablation.csv', 'accuracy.png',
+        'lime_weights.png', 'sensitivity.png', 'robustness.png', 'lime_flow.png',
+        'paper_text_comparison.csv', 'paper_text_comparison.json',
+    }
+    return [p for p in sorted(results.iterdir())
+            if p.name in allowed and p.is_file() and not p.is_symlink()
+            and p.stat().st_size < 50 * 1024 * 1024]
 
-if csv_path.exists():
-    with csv_path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
 
-    for index, row in enumerate(rows, 1):
-        seed = row.get("seed", index)
-        metrics = numeric_metrics(row)
+def main():
+    try:
+        import wandb
+    except ModuleNotFoundError as exc:
+        if exc.name != 'wandb':
+            raise
+        raise SystemExit('Optional dependency missing: py -3.13 -m pip install wandb') from exc
+    if not RESULTS.is_dir():
+        raise SystemExit(f"Không tìm thấy thư mục kết quả: {RESULTS}")
+    os.environ.setdefault("WANDB_DIR", tempfile.gettempdir())
+    entity = os.getenv('WANDB_ENTITY') or None
+    csv_path = RESULTS / "metrics_by_seed.csv"
 
-        if not metrics:
-            continue
+    if csv_path.exists():
+        with csv_path.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
 
-        print(f"Uploading seed {seed}...", flush=True)
+        for index, row in enumerate(rows, 1):
+            seed = row.get("seed", index)
+            metrics = numeric_metrics(row)
 
-        with wandb.init(
-            entity=ENTITY,
-            project=PROJECT,
-            group=GROUP,
-            name=f"seed_{seed}",
-            job_type="import_saved_results",
-            config={"seed": str(seed)},
-        ) as run:
-            run.log(metrics)
-            print("Run:", run.url)
+            if not metrics:
+                continue
 
-print("Uploading summary and saved results...", flush=True)
+            print(f"Uploading seed {seed}...", flush=True)
 
-with wandb.init(
-    entity=ENTITY,
-    project=PROJECT,
-    group=GROUP,
-    name="LIME_summary",
-    job_type="summary",
-) as run:
-    for filename in ("summary.json", "additional_summary.json"):
-        path = RESULTS / filename
-        if path.exists():
-            data = json.loads(path.read_text(encoding="utf-8-sig"))
-            metrics = flatten_numbers(data, path.stem)
-            if metrics:
+            with wandb.init(
+                entity=entity,
+                project=PROJECT,
+                group=GROUP,
+                name=f"seed_{seed}",
+                job_type="import_saved_results",
+                config={"seed": str(seed)},
+            ) as run:
                 run.log(metrics)
+                print("Run:", run.url)
 
-    artifact = wandb.Artifact(
-        "lime_2016_experiment_results",
-        type="experiment-results",
-    )
+    print("Uploading summary and saved results...", flush=True)
 
-    count = 0
-    for path in sorted(RESULTS.rglob("*")):
-        if (
-            path.is_file()
-            and path.suffix.lower() in {".json", ".csv", ".png", ".jpg", ".svg"}
-            and path.stat().st_size < 50 * 1024 * 1024
-        ):
-            artifact.add_file(
-                str(path),
-                name=path.relative_to(RESULTS).as_posix(),
-            )
+    with wandb.init(
+        entity=entity,
+        project=PROJECT,
+        group=GROUP,
+        name="LIME_summary",
+        job_type="summary",
+    ) as run:
+        for filename in ("summary.json", "additional_summary.json"):
+            path = RESULTS / filename
+            if path.exists():
+                data = json.loads(path.read_text(encoding="utf-8-sig"))
+                metrics = flatten_numbers(data, path.stem)
+                if metrics:
+                    run.log(metrics)
+
+        artifact = wandb.Artifact(
+            "lime_2016_experiment_results",
+            type="experiment-results",
+        )
+
+        count = 0
+        for path in iter_artifact_files(RESULTS):
+            artifact.add_file(str(path), name=path.relative_to(RESULTS).as_posix())
             count += 1
 
-    if count:
-        run.log_artifact(artifact)
+        if count:
+            run.log_artifact(artifact)
 
-    print("Summary:", run.url)
-    print("Uploaded result files:", count)
+        print("Summary:", run.url)
+        print("Uploaded result files:", count)
 
-print("W&B HO?N T?T")
+    print("W&B HOÀN TẤT")
+
+
+if __name__ == "__main__":
+    main()

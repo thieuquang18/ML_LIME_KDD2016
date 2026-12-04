@@ -79,7 +79,8 @@ def main():
     summary={'scope':'adapted LIME-guided text experiment, not exact user-study replication',
              'seed':SEED,'n_train':len(train.data),'n_test':len(test.data),'n_external':len(web),
              'external_class_counts':counts_web,'n_explanations':len(examples),'selected_words':selected,
-             'heldout_r2_mean':float(np.mean(fidelity)),'heldout_r2_min':float(np.min(fidelity)),
+             'heldout_r2_mean':float(np.mean(fidelity)) if fidelity else None,
+             'heldout_r2_min':float(np.min(fidelity)) if fidelity else None,
              'results':rows,'software':{'python':platform.python_version(),'numpy':np.__version__,'sklearn':sklearn.__version__},
              'hardware':{'system':platform.platform(),'machine':platform.machine(),'processor':platform.processor()},
              'duration_seconds':time.perf_counter()-start}

@@ -15,5 +15,7 @@
   ],
   "duration": 406.042643,
   "method": "Chapter fade-in boundaries measured from supplied video, at 30 fps; original narration and subtitle timing retained.",
-  "narration_sha256": "ae96b7342ef60e30af207d51c64be06b6edeb1ec65140ed253d53bf50e319ba4"
+  "narration_sha256": "ae96b7342ef60e30af207d51c64be06b6edeb1ec65140ed253d53bf50e319ba4",
+  "audio_sha256": "6139f4bd07c00ff1cc346165008082b229c08c952b4d1cb7fa64487fb7ec28d2",
+  "subtitles_sha256": "b681a7b5a5d5a651cd1b36e4f8ecafaf9caf626f0188d435168ec001366d7281"
 }

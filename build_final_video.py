@@ -19,12 +19,15 @@ def main():
     assets=ROOT/'Video'
     audio=assets/'narration_audio.m4a'
     captions=assets/'narration_subtitles.mp4'
-    timing=json.loads((assets/'narration_timing.json').read_text())
+    timing=json.loads((assets/'narration_timing.json').read_text(encoding='utf-8-sig'))
     expected=timing['narration_sha256']
     if hashlib.sha256((assets/'narration_vi.txt').read_bytes()).hexdigest()!=expected:
         raise SystemExit('Narration text changed. Replace local audio, subtitle strip and timing together before rebuilding.')
     for p in [VIDEO,audio,captions]:
         if not p.is_file():raise SystemExit(f'Missing local asset: {p}')
+    for path, key in [(audio, 'audio_sha256'), (captions, 'subtitles_sha256')]:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != timing.get(key):
+            raise SystemExit(f'Asset hash mismatch: {path}. Verify narration/subtitle sync before updating the manifest.')
     for cmd in ['ffmpeg','ffprobe']:
         if not shutil.which(cmd):raise SystemExit(f'Missing {cmd}')
     starts=timing['starts'];total=timing['duration'];scene=duration(VIDEO)/12
