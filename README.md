@@ -4,7 +4,7 @@ Repository chứa mã nguồn triển khai LIME, Text-LIME, SP-LIME,
 các thí nghiệm bổ sung, kết quả thực nghiệm và unit tests.
 
 Báo cáo chính: [Report.pdf](Report.pdf).
-Báo cáo IEEE là tài liệu bổ sung.
+
 
 ## 1. Requirements
 
