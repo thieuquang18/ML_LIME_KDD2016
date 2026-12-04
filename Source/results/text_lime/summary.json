@@ -1,0 +1,45 @@
+{
+  "scope": "adapted LIME-guided text experiment, not exact user-study replication",
+  "seed": 2026,
+  "n_train": 1079,
+  "n_test": 717,
+  "n_external": 1821,
+  "external_class_counts": [
+    820,
+    1001
+  ],
+  "n_explanations": 24,
+  "selected_words": [
+    "penn"
+  ],
+  "heldout_r2_mean": 0.25359904197433153,
+  "heldout_r2_min": -0.015515211011674968,
+  "results": [
+    {
+      "configuration": "original",
+      "newsgroups_accuracy": 0.9386331938633193,
+      "religion_accuracy": 0.6144975288303131
+    },
+    {
+      "configuration": "cleaned_metadata",
+      "newsgroups_accuracy": 0.806136680613668,
+      "religion_accuracy": 0.6666666666666666
+    },
+    {
+      "configuration": "lime_selected_words",
+      "newsgroups_accuracy": 0.9372384937238494,
+      "religion_accuracy": 0.6144975288303131
+    }
+  ],
+  "software": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "hardware": {
+    "system": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "duration_seconds": 92.28456478299995
+}

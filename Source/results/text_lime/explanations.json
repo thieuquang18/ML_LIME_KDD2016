@@ -1,0 +1,1394 @@
+[
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9973099619925557,
+    "surrogate_probability": 0.9991131046556904,
+    "heldout_weighted_r2": 0.33447129484610705,
+    "features": [
+      {
+        "word": "depression",
+        "weight": 0.015980673263076145
+      },
+      {
+        "word": "you",
+        "weight": 0.011174826052047705
+      },
+      {
+        "word": "the",
+        "weight": -0.0023435150303349663
+      },
+      {
+        "word": "monash",
+        "weight": 0.010734474088692375
+      },
+      {
+        "word": "of",
+        "weight": -0.005422017455930607
+      },
+      {
+        "word": "marriage",
+        "weight": -0.00393880362622901
+      },
+      {
+        "word": "au",
+        "weight": 0.009067932104368865
+      },
+      {
+        "word": "darice",
+        "weight": 0.008320560053465282
+      },
+      {
+        "word": "evidence",
+        "weight": 0.01084657278497973
+      },
+      {
+        "word": "this",
+        "weight": -0.003462335220530171
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2026,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 831,
+    "true_label": 0,
+    "excerpt": "From: darice@yoyo.cc.monash.edu.au (Fred Rice)\nSubject: Re: Ancient islamic rituals\nOrganization: Monash University, Melb., Australia.\nLines: 72\n\nIn <1pkqe2INN54n@lynx.unm.edu> cfaehl@vesta.unm.edu (Chris Faehl) writes:\n\n>In article <1993Apr3.081052.11292@monu6.cc.monash.edu.au>, darice@yoyo.cc.monash.edu.au (Fred Rice) writes:\n>[deleted, to get to"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.6957709569345973,
+    "surrogate_probability": 0.6657443986209084,
+    "heldout_weighted_r2": 0.47986310305075675,
+    "features": [
+      {
+        "word": "or",
+        "weight": 0.149461604710914
+      },
+      {
+        "word": "it",
+        "weight": 0.1455035242521398
+      },
+      {
+        "word": "to",
+        "weight": -0.1023091397418251
+      },
+      {
+        "word": "christianity",
+        "weight": -0.10637700662203535
+      },
+      {
+        "word": "christians",
+        "weight": -0.08068859014666911
+      },
+      {
+        "word": "sandvik",
+        "weight": 0.09713422578761494
+      },
+      {
+        "word": "of",
+        "weight": -0.05798429739281922
+      },
+      {
+        "word": "their",
+        "weight": 0.11368128839621437
+      },
+      {
+        "word": "with",
+        "weight": -0.054493245839415526
+      },
+      {
+        "word": "people",
+        "weight": 0.06878620265187296
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2027,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 572,
+    "true_label": 0,
+    "excerpt": "From: acooper@mac.cc.macalstr.edu\nSubject: Re: thoughts on christians\nOrganization: Macalester College\nLines: 94\n\nIn article <1993Apr15.050750.3893@nuscc.nus.sg>, cmtan@iss.nus.sg (Tan Chade Meng - dan) writes:\n> sandvik@newton.apple.com (Kent Sandvik) writes:\n> : In article <1q338l$cva@uxa.ecn.bgu.edu>, gsu0033@uxa.ecn.bgu.edu (Eric\n> : Molas) wro"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.920866781396546,
+    "surrogate_probability": 0.9034621409331507,
+    "heldout_weighted_r2": 0.40573143996290584,
+    "features": [
+      {
+        "word": "faq",
+        "weight": 0.08568281053551323
+      },
+      {
+        "word": "of",
+        "weight": -0.04212530391757077
+      },
+      {
+        "word": "east",
+        "weight": 0.0625318741729746
+      },
+      {
+        "word": "uk",
+        "weight": 0.07476198574721049
+      },
+      {
+        "word": "bruce",
+        "weight": -0.05895041326809811
+      },
+      {
+        "word": "christian",
+        "weight": -0.04538266265514234
+      },
+      {
+        "word": "host",
+        "weight": 0.053966676252841364
+      },
+      {
+        "word": "liverpool",
+        "weight": -0.04415331243288952
+      },
+      {
+        "word": "it",
+        "weight": 0.043636296985817495
+      },
+      {
+        "word": "psilink",
+        "weight": 0.06088925296137908
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2028,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 776,
+    "true_label": 0,
+    "excerpt": "From: \"Robert Knowles\" <p00261@psilink.com>\nSubject: Re: Suggestion for \"resources\" FAQ\nIn-Reply-To: <C5qKDy.40D@liverpool.ac.uk>\nNntp-Posting-Host: 127.0.0.1\nOrganization: Kupajava, East of Krakatoa\nX-Mailer: PSILink-DOS (3.3)\nLines: 34\n\n>DATE:   Mon, 19 Apr 1993 15:01:10 GMT\n>FROM:   Bruce Stephens <bruce@liverpool.ac.uk>\n>\n>I think a good book s"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9995782115320772,
+    "surrogate_probability": 1.0095644327340776,
+    "heldout_weighted_r2": 0.21470552794652753,
+    "features": [
+      {
+        "word": "halat",
+        "weight": 0.026116813112933387
+      },
+      {
+        "word": "pooh",
+        "weight": 0.014431345472248324
+      },
+      {
+        "word": "atheism",
+        "weight": 0.016580254131542686
+      },
+      {
+        "word": "not",
+        "weight": 0.01160629047698079
+      },
+      {
+        "word": "good",
+        "weight": -0.0129979645954962
+      },
+      {
+        "word": "islam",
+        "weight": 0.018733422141701515
+      },
+      {
+        "word": "produces",
+        "weight": -0.007174375751337385
+      },
+      {
+        "word": "happen",
+        "weight": -0.005612898302399451
+      },
+      {
+        "word": "you",
+        "weight": 0.010373531142993954
+      },
+      {
+        "word": "it",
+        "weight": 0.012440856411220528
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2029,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 154,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 101,
+    "true_label": 0,
+    "excerpt": "From: halat@pooh.bears (Jim Halat)\nSubject: Islam is caused by believing (was Re: Genocide is Caused by Theism)\nReply-To: halat@pooh.bears (Jim Halat)\nLines: 40\n\n\n\nIn article <1993Apr13.173100.29861@ultb.isc.rit.edu> snm6394@ultb.isc.rit.edu (S.N. Mozumder ) writes:\n\n>>I'm only saying that anything can happen under atheism.  Being a\n>>beleiver, a k"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9009026401438271,
+    "surrogate_probability": 0.8842767635451454,
+    "heldout_weighted_r2": 0.4059352623647071,
+    "features": [
+      {
+        "word": "of",
+        "weight": -0.06847767735835915
+      },
+      {
+        "word": "you",
+        "weight": 0.10330134933724805
+      },
+      {
+        "word": "it",
+        "weight": 0.09007055088167465
+      },
+      {
+        "word": "to",
+        "weight": -0.024385440319771336
+      },
+      {
+        "word": "every",
+        "weight": -0.00012923973729531867
+      },
+      {
+        "word": "chris",
+        "weight": 0.08582857947718994
+      },
+      {
+        "word": "com",
+        "weight": 0.07242776127887295
+      },
+      {
+        "word": "right",
+        "weight": 0.061587531229283225
+      },
+      {
+        "word": "god",
+        "weight": -0.030858932163091577
+      },
+      {
+        "word": "planet",
+        "weight": -0.02619256840828739
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2030,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 284,
+    "true_label": 0,
+    "excerpt": "From: chrisb@seachg.com (Chris Blask)\nSubject: Re: A silly question on x-tianity\nReply-To: chrisb@seachg.com (Chris Blask)\nOrganization: Sea Change Corporation, Mississauga, Ontario, Canada\nLines: 44\n\nwerdna@cco.caltech.edu (Andrew Tong) writes:\n>mccullou@snake2.cs.wisc.edu (Mark McCullough) writes:\n>\n>>Question 2: This attitude god character seems"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9999130397670338,
+    "surrogate_probability": 1.0064633938656273,
+    "heldout_weighted_r2": -0.015515211011674968,
+    "features": [
+      {
+        "word": "motto",
+        "weight": 0.020766220852780536
+      },
+      {
+        "word": "psu",
+        "weight": 0.01479790242352715
+      },
+      {
+        "word": "edu",
+        "weight": 0.013969680017087191
+      },
+      {
+        "word": "to",
+        "weight": -0.005401931889650246
+      },
+      {
+        "word": "than",
+        "weight": 0.00879520153160298
+      },
+      {
+        "word": "approve",
+        "weight": -0.0062422680366072195
+      },
+      {
+        "word": "penn",
+        "weight": 0.008717888729523044
+      },
+      {
+        "word": "christians",
+        "weight": -0.008834681066529432
+      },
+      {
+        "word": "idea",
+        "weight": 0.008201560681067642
+      },
+      {
+        "word": "one",
+        "weight": 0.0034137090640540026
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2031,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 147,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 569,
+    "true_label": 0,
+    "excerpt": "Organization: Penn State University\nFrom: Andrew Newell <TAN102@psuvm.psu.edu>\nSubject: Re: <<Pompous ass\n <1q52q8INN6pi@gap.caltech.edu> <93099.234144MVS104@psuvm.psu.edu>\n <1q8lk3INNitq@gap.caltech.edu> <93102.062908MVS104@psuvm.psu.edu>\n <93105.022621TAN102@psuvm.psu.edu> <1ql71pINN5ef@gap.caltech.edu>\nLines: 36\n\nIn article <1ql71pINN5ef@gap.cal"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.999988630931197,
+    "surrogate_probability": 1.0013513398421854,
+    "heldout_weighted_r2": 0.03898387816940241,
+    "features": [
+      {
+        "word": "dcs",
+        "weight": -0.001847839016007518
+      },
+      {
+        "word": "replenished",
+        "weight": -0.0005725476849561732
+      },
+      {
+        "word": "the",
+        "weight": -0.0006249641664675961
+      },
+      {
+        "word": "simon",
+        "weight": 0.0022781061627037908
+      },
+      {
+        "word": "keith",
+        "weight": 0.002840712042437214
+      },
+      {
+        "word": "favorite",
+        "weight": 0.002087979873206873
+      },
+      {
+        "word": "satan",
+        "weight": 0.0024975507743063836
+      },
+      {
+        "word": "alt",
+        "weight": 0.002546963277962582
+      },
+      {
+        "word": "warwick",
+        "weight": 0.0019768628463266817
+      },
+      {
+        "word": "he",
+        "weight": -0.00023723603959078352
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2032,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 114,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 214,
+    "true_label": 0,
+    "excerpt": "Subject: Re: islamic authority over women\nFrom: kmr4@po.CWRU.edu (Keith M. Ryan)\nOrganization: Case Western Reserve University\nNNTP-Posting-Host: b64635.student.cwru.edu\nLines: 29\n\nIn article <1993Apr6.124112.12959@dcs.warwick.ac.uk> simon@dcs.warwick.ac.uk (Simon Clippingdale) writes:\n\n>For the guy who said he's just arrived, and asked whether Bob"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9996609537382399,
+    "surrogate_probability": 1.0083878913643438,
+    "heldout_weighted_r2": 0.13732041929275451,
+    "features": [
+      {
+        "word": "saturn",
+        "weight": 0.01783481345429211
+      },
+      {
+        "word": "church",
+        "weight": -0.016641599760444537
+      },
+      {
+        "word": "tammy",
+        "weight": 0.018811106213023565
+      },
+      {
+        "word": "pope",
+        "weight": 0.018116833807625684
+      },
+      {
+        "word": "wwc",
+        "weight": 0.013808112597083543
+      },
+      {
+        "word": "de",
+        "weight": 0.012277009979174879
+      },
+      {
+        "word": "rise",
+        "weight": -0.004265181246661264
+      },
+      {
+        "word": "rc",
+        "weight": -0.003513272594588476
+      },
+      {
+        "word": "dbstu1",
+        "weight": 0.01490196729739192
+      },
+      {
+        "word": "countries",
+        "weight": 0.01327549157507292
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2033,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 117,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 1049,
+    "true_label": 0,
+    "excerpt": "From: healta@saturn.wwc.edu (Tammy R Healy)\nSubject: Re: ISLAM: a clearer view\nLines: 25\nOrganization: Walla Walla College\nLines: 25\n\nIn article <16BAFC876.I3150101@dbstu1.rz.tu-bs.de> I3150101@dbstu1.rz.tu-bs.de (Benedikt Rosenau) writes:\n>From: I3150101@dbstu1.rz.tu-bs.de (Benedikt Rosenau)\n>Subject: Re: ISLAM: a clearer view\n>Date: Tue, 13 Apr 1"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9979838537717737,
+    "surrogate_probability": 1.0098699438345173,
+    "heldout_weighted_r2": 0.26437343763587795,
+    "features": [
+      {
+        "word": "science",
+        "weight": 0.023437141362163547
+      },
+      {
+        "word": "koran",
+        "weight": 0.031208358423285662
+      },
+      {
+        "word": "qur",
+        "weight": 0.02782321477714104
+      },
+      {
+        "word": "an",
+        "weight": 0.018430847574070413
+      },
+      {
+        "word": "has",
+        "weight": -0.014330268650649194
+      },
+      {
+        "word": "gmt",
+        "weight": 0.014765299718547682
+      },
+      {
+        "word": "may",
+        "weight": -0.014156633116994234
+      },
+      {
+        "word": "nrl",
+        "weight": 0.012428852207808434
+      },
+      {
+        "word": "little",
+        "weight": 0.015718148876837906
+      },
+      {
+        "word": "islam",
+        "weight": 0.0200601476155086
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2034,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 919,
+    "true_label": 0,
+    "excerpt": "From: \"Robert Knowles\" <p00261@psilink.com>\nSubject: Re: Islam And Scientific Predictions (was\nIn-Reply-To: <C5L1Fv.H9r@ra.nrl.navy.mil>\nNntp-Posting-Host: 127.0.0.1\nOrganization: Kupajava, East of Krakatoa\nX-Mailer: PSILink-DOS (3.3)\nLines: 35\n\n>DATE:   Fri, 16 Apr 1993 15:23:54 GMT\n>FROM:   Umar Khan <khan@itd.itd.nrl.navy.mil>\n>\n> His conclusion"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9999765705600658,
+    "surrogate_probability": 1.0025484102014426,
+    "heldout_weighted_r2": -0.005028045169020334,
+    "features": [
+      {
+        "word": "than",
+        "weight": 0.002580397670576701
+      },
+      {
+        "word": "one",
+        "weight": 0.002770431390171437
+      },
+      {
+        "word": "car",
+        "weight": 0.002676468098676709
+      },
+      {
+        "word": "co",
+        "weight": 0.002685016158787768
+      },
+      {
+        "word": "mathew",
+        "weight": 0.003120479283440817
+      },
+      {
+        "word": "and",
+        "weight": -0.0008272750889959841
+      },
+      {
+        "word": "mantis",
+        "weight": 0.0019404792435010045
+      },
+      {
+        "word": "automobile",
+        "weight": -0.0012973016738768886
+      },
+      {
+        "word": "host",
+        "weight": 0.0017704464526058189
+      },
+      {
+        "word": "the",
+        "weight": 0.001873535223412009
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2035,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 108,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 964,
+    "true_label": 0,
+    "excerpt": "From: livesey@solntze.wpd.sgi.com (Jon Livesey)\nSubject: Re: <Political Atheists?\nOrganization: sgi\nLines: 15\nDistribution: world\nNNTP-Posting-Host: solntze.wpd.sgi.com\n\nIn article <930404.111651.1K0.rusnews.w165w@mantis.co.uk>, mathew@mantis.co.uk (mathew) writes:\n|> In article <1993Apr2.065230.18676@blaze.cs.jhu.edu>\n|> arromdee@jyusenkyou.cs.jhu"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9990020062699193,
+    "surrogate_probability": 1.0058834563292693,
+    "heldout_weighted_r2": 0.22000092611976818,
+    "features": [
+      {
+        "word": "atheists",
+        "weight": 0.02204393260868734
+      },
+      {
+        "word": "value",
+        "weight": 0.015943642139701522
+      },
+      {
+        "word": "more",
+        "weight": 0.014091018991665262
+      },
+      {
+        "word": "things",
+        "weight": -0.0009823586108932358
+      },
+      {
+        "word": "to",
+        "weight": -0.00829856149046905
+      },
+      {
+        "word": "of",
+        "weight": -0.004285014721046298
+      },
+      {
+        "word": "beliefs",
+        "weight": 0.008295993789263966
+      },
+      {
+        "word": "majority",
+        "weight": 0.013757398081810843
+      },
+      {
+        "word": "than",
+        "weight": 0.010506510962574534
+      },
+      {
+        "word": "religious",
+        "weight": 0.011380537894474367
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2036,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 325,
+    "true_label": 0,
+    "excerpt": "From: mccullou@snake2.cs.wisc.edu (Mark McCullough)\nSubject: Re: Idle questions for fellow atheists\nOrganization: University of Wisconsin, Madison -- Computer Sciences Dept.\nLines: 43\n\nIn article <1993Apr5.124216.4374@mac.cc.macalstr.edu> acooper@mac.cc.macalstr.edu writes:\n>\n>I wonder how many atheists out there care to speculate on the face of th"
+  },
+  {
+    "class_idx": 0,
+    "black_box_probability": 0.9951968254843555,
+    "surrogate_probability": 1.0019421716724848,
+    "heldout_weighted_r2": 0.3902570343743237,
+    "features": [
+      {
+        "word": "system",
+        "weight": 0.07579683816878449
+      },
+      {
+        "word": "we",
+        "weight": -0.05630559991077247
+      },
+      {
+        "word": "murder",
+        "weight": 0.036398071508719494
+      },
+      {
+        "word": "is",
+        "weight": 0.03415670403323263
+      },
+      {
+        "word": "you",
+        "weight": 0.034092038015731095
+      },
+      {
+        "word": "society",
+        "weight": 0.03140823661304073
+      },
+      {
+        "word": "livesey",
+        "weight": 0.01874279055485709
+      },
+      {
+        "word": "the",
+        "weight": -0.013834360858090986
+      },
+      {
+        "word": "sooner",
+        "weight": 0.018374319088397525
+      },
+      {
+        "word": "to",
+        "weight": -0.012657947836811855
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2037,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 308,
+    "true_label": 0,
+    "excerpt": "From: keith@cco.caltech.edu (Keith Allan Schneider)\nSubject: Re: <Political Atheists?\nOrganization: California Institute of Technology, Pasadena\nLines: 191\nNNTP-Posting-Host: punisher.caltech.edu\n\nlivesey@solntze.wpd.sgi.com (Jon Livesey) writes:\n\n>Much though it might be fun to debate capital punishment itself,\n>this is probably the wrong group fo"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9958795676004989,
+    "surrogate_probability": 1.0002987910231267,
+    "heldout_weighted_r2": 0.28846431790685856,
+    "features": [
+      {
+        "word": "am",
+        "weight": 0.030976076488994003
+      },
+      {
+        "word": "god",
+        "weight": 0.019050484086942363
+      },
+      {
+        "word": "evil",
+        "weight": -0.02155637449140602
+      },
+      {
+        "word": "to",
+        "weight": 0.016828715335967553
+      },
+      {
+        "word": "we",
+        "weight": 0.017671037154540152
+      },
+      {
+        "word": "this",
+        "weight": 0.01617919882419321
+      },
+      {
+        "word": "take",
+        "weight": 0.01002441021410067
+      },
+      {
+        "word": "re",
+        "weight": 0.012736781616055935
+      },
+      {
+        "word": "ourselves",
+        "weight": -0.011616853590156824
+      },
+      {
+        "word": "rather",
+        "weight": -0.009205767641425253
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2038,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 132,
+    "true_label": 1,
+    "excerpt": "From: noye@midway.uchicago.edu (vera shanti noyes)\nSubject: Re: Serbian genocide Work of God?\nLines: 89\n\nnote: i am not the original poster, i am just answering because i\nthink this is important.\n\nIn article <May.5.02.50.17.1993.28624@athos.rutgers.edu> db7n+@andrew.cmu.edu (D. Andrew Byler) writes:\n>revdak@netcom.com writes:\n[evil result of human "
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999999524336518,
+    "surrogate_probability": 1.0003916386836909,
+    "heldout_weighted_r2": 0.09662996668701662,
+    "features": [
+      {
+        "word": "jesus",
+        "weight": 0.0013150760217518999
+      },
+      {
+        "word": "jewish",
+        "weight": -0.00032059131387749773
+      },
+      {
+        "word": "ata",
+        "weight": 0.0008153136682347322
+      },
+      {
+        "word": "could",
+        "weight": -4.226987398380434e-05
+      },
+      {
+        "word": "knowing",
+        "weight": 0.0006210345898668934
+      },
+      {
+        "word": "is",
+        "weight": -0.00015853863679077262
+      },
+      {
+        "word": "earth",
+        "weight": 0.0001605379143854262
+      },
+      {
+        "word": "at",
+        "weight": -0.00014589065467352758
+      },
+      {
+        "word": "how",
+        "weight": 0.0007323439438125428
+      },
+      {
+        "word": "rutgers",
+        "weight": 0.0005813051783298158
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2039,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 806,
+    "true_label": 1,
+    "excerpt": "From: ata@hfsi.hfsi.com ( John Ata)\nSubject: Re: DID HE REALLY RISE???\nReply-To: <news@opl.com>\nOrganization: HFSI\nLines: 51\n\nIn article <Apr.21.03.26.43.1993.1373@geneva.rutgers.edu> parkin@Eng.Sun.COM writes:\n\n>desperately wanted the Jewish people to accept him as the Messiah.  If\n>the crucification was the will of God how could Jesus pray that t"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999999852963577,
+    "surrogate_probability": 1.0010808552287005,
+    "heldout_weighted_r2": 0.017941891542388788,
+    "features": [
+      {
+        "word": "easter",
+        "weight": 0.001374450249076556
+      },
+      {
+        "word": "christians",
+        "weight": 0.001385412575422624
+      },
+      {
+        "word": "this",
+        "weight": 0.0009304797634361672
+      },
+      {
+        "word": "and",
+        "weight": 0.0006277446555692834
+      },
+      {
+        "word": "even",
+        "weight": -0.0004784690568208963
+      },
+      {
+        "word": "do",
+        "weight": -0.00038339347858465416
+      },
+      {
+        "word": "by",
+        "weight": 0.0005802247981823592
+      },
+      {
+        "word": "georgia",
+        "weight": 0.0006789381102913022
+      },
+      {
+        "word": "of",
+        "weight": 0.001085639733402899
+      },
+      {
+        "word": "to",
+        "weight": 0.0007863847328567135
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2040,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 157,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 967,
+    "true_label": 1,
+    "excerpt": "From: mcovingt@aisun3.ai.uga.edu (Michael Covington)\nSubject: Re: Easter: what's in a name? (was Re: New Testament Double Standard?\nOrganization: AI Programs, University of Georgia, Athens\nLines: 31\n\n(MODERATOR: THIS IS A REPLACEMENT FOR AN EARLIER, MORE CLUMSILY WORDED\nSUBMISSION ON THE SAME TOPIC WHICH I SUBMITTED A FEW MINUTES AGO.)\n\nI think we "
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9957152778122655,
+    "surrogate_probability": 0.9976419794751585,
+    "heldout_weighted_r2": 0.4953946202771371,
+    "features": [
+      {
+        "word": "list",
+        "weight": -0.01297027703004566
+      },
+      {
+        "word": "ed",
+        "weight": -0.011973846647564809
+      },
+      {
+        "word": "orthodox",
+        "weight": 0.013221484673356019
+      },
+      {
+        "word": "thanks",
+        "weight": 0.012412424375435228
+      },
+      {
+        "word": "mail",
+        "weight": 0.009950699718825182
+      },
+      {
+        "word": "pa",
+        "weight": 0.009710738953313867
+      },
+      {
+        "word": "please",
+        "weight": 0.008938747860424217
+      },
+      {
+        "word": "to",
+        "weight": 0.007522298390471009
+      },
+      {
+        "word": "move",
+        "weight": -0.002638947049147795
+      },
+      {
+        "word": "major",
+        "weight": 0.0042942777027982415
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2041,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 53,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 161,
+    "true_label": 1,
+    "excerpt": "From: shredder@telerama.pgh.pa.us (Ed Sayre)\nSubject: Orthodox List\nOrganization: Telerama Public Access Internet, Pittsburgh, PA\nLines: 7\n\nI recently had to move and forgot to update my address to the Orthodox\nmailing list. Can anyone e-mail me the address for changes and what\nexactly I have to put in caps, etc? (please send the original\nsubscript"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999979589000761,
+    "surrogate_probability": 1.0010517046272367,
+    "heldout_weighted_r2": 0.357127152744638,
+    "features": [
+      {
+        "word": "we",
+        "weight": 0.005045257905126867
+      },
+      {
+        "word": "liturgy",
+        "weight": 0.005593383339788916
+      },
+      {
+        "word": "it",
+        "weight": -0.0018141262338279153
+      },
+      {
+        "word": "fact",
+        "weight": -0.0020626242624173026
+      },
+      {
+        "word": "to",
+        "weight": 0.002606199296079287
+      },
+      {
+        "word": "and",
+        "weight": 0.002526611442437629
+      },
+      {
+        "word": "up",
+        "weight": -0.0013746015099665818
+      },
+      {
+        "word": "role",
+        "weight": 0.003045887924709397
+      },
+      {
+        "word": "or",
+        "weight": -0.002033800748049771
+      },
+      {
+        "word": "of",
+        "weight": 0.0032007362458925425
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2042,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 226,
+    "true_label": 1,
+    "excerpt": "From: jemurray@magnus.acs.ohio-state.edu (John E Murray)\nSubject: quality of Catholic liturgy\nOrganization: The Ohio State University\nLines: 37\n\nI would like the opinion of netters on a subject that has been bothering my\nwife and me lately: liturgy, in particular, Catholic liturgy.  In the last few\nyears it seems that there are more and more ad hoc"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999998989504796,
+    "surrogate_probability": 1.0006460715991146,
+    "heldout_weighted_r2": 0.12353441450979374,
+    "features": [
+      {
+        "word": "am",
+        "weight": 0.0010796746728898338
+      },
+      {
+        "word": "married",
+        "weight": 0.0007020038336584887
+      },
+      {
+        "word": "christ",
+        "weight": 0.0010507345035064802
+      },
+      {
+        "word": "other",
+        "weight": 0.0011081465679220715
+      },
+      {
+        "word": "of",
+        "weight": 0.0009443311032932555
+      },
+      {
+        "word": "me",
+        "weight": -0.00032680537151324096
+      },
+      {
+        "word": "christian",
+        "weight": 0.0012364996643899435
+      },
+      {
+        "word": "us",
+        "weight": -0.0004463557761171331
+      },
+      {
+        "word": "wasn",
+        "weight": 0.0006760216181018157
+      },
+      {
+        "word": "indoctrination",
+        "weight": -0.0005966004977886799
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2043,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 301,
+    "true_label": 1,
+    "excerpt": "From: dwatson@cser.encore.com (Drew Watson)\nSubject: Ethics vs. Freedom\nOrganization: Encore Computer Corporation\nLines: 70\n\nBeing a parent in need of some help, I ask that you bear with me while I\ndescribe the situation which plagues me...\n\nI am a divorced father. Chance would have it that \"my weekend\" with my \ndaughter has fallen upon Easter Week"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9970408539456984,
+    "surrogate_probability": 0.9999388303132064,
+    "heldout_weighted_r2": 0.2470221855705267,
+    "features": [
+      {
+        "word": "bruce",
+        "weight": 0.006831519432629048
+      },
+      {
+        "word": "uk",
+        "weight": -0.005446958997527826
+      },
+      {
+        "word": "values",
+        "weight": -0.004708408893348863
+      },
+      {
+        "word": "abstinence",
+        "weight": 0.005278191450938405
+      },
+      {
+        "word": "liverpool",
+        "weight": 0.004794515906009554
+      },
+      {
+        "word": "am",
+        "weight": 0.00623550537731231
+      },
+      {
+        "word": "to",
+        "weight": 0.00456633479263194
+      },
+      {
+        "word": "please",
+        "weight": 0.004977596462101641
+      },
+      {
+        "word": "education",
+        "weight": 0.004529719153001087
+      },
+      {
+        "word": "email",
+        "weight": 0.0038544604709817663
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2044,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 120,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 190,
+    "true_label": 1,
+    "excerpt": "From: bruce@liv.ac.uk (Bruce Stephens)\nSubject: Re: sex education\nOrganization: The University of Liverpool\nLines: 22\n\nJoe Kellett (jkellett@netcom.com) wrote:\n[bits deleted]\n> I am told that Planned Parenthood/SIECUS-style \"values-free\" methods, that\n> teach contraceptive technology and advise kids how to make \"choices\",\n> actually _increase_ preg"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999986956961561,
+    "surrogate_probability": 1.0014563103762406,
+    "heldout_weighted_r2": 0.28453434416721124,
+    "features": [
+      {
+        "word": "in",
+        "weight": -0.0017102613342439095
+      },
+      {
+        "word": "or",
+        "weight": -0.0018444698961440575
+      },
+      {
+        "word": "of",
+        "weight": 0.0024221440869157803
+      },
+      {
+        "word": "scriptures",
+        "weight": 0.0017697803018223346
+      },
+      {
+        "word": "to",
+        "weight": 0.0022654927229484403
+      },
+      {
+        "word": "1993",
+        "weight": 0.002375296524831563
+      },
+      {
+        "word": "this",
+        "weight": 0.0016282603193260874
+      },
+      {
+        "word": "apr",
+        "weight": 0.0016188268249864807
+      },
+      {
+        "word": "suspect",
+        "weight": 0.002214715454642495
+      },
+      {
+        "word": "recent",
+        "weight": 0.0023226242514622305
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2045,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 128,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 391,
+    "true_label": 1,
+    "excerpt": "From: JEK@cu.nih.gov\nSubject: John 3:16 paraphrased\nLines: 25\n\nAt the end of a recent (Mon 19 Apr 1993) post, Alastair Thomson\noffers the following \"paraphrase\" of John 3:16:\n\n   \"God loved the world so much, that he gave us His Son,\n   to die in our place, so that we may have eternal life.\"\n\nThe \"to die in our place\" bothers me, since it inserts i"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9999923774875875,
+    "surrogate_probability": 1.0016070456009976,
+    "heldout_weighted_r2": 0.3199374333138192,
+    "features": [
+      {
+        "word": "church",
+        "weight": 0.004026749405096258
+      },
+      {
+        "word": "christians",
+        "weight": 0.004305105187830318
+      },
+      {
+        "word": "of",
+        "weight": 0.0036690645330396984
+      },
+      {
+        "word": "felt",
+        "weight": 0.0036920572411949983
+      },
+      {
+        "word": "who",
+        "weight": 0.003403661838292103
+      },
+      {
+        "word": "the",
+        "weight": 0.0015704117046497486
+      },
+      {
+        "word": "posting",
+        "weight": -0.0012901176865616527
+      },
+      {
+        "word": "clh",
+        "weight": 0.003092425257457055
+      },
+      {
+        "word": "opposed",
+        "weight": 0.0012964997266111822
+      },
+      {
+        "word": "went",
+        "weight": 0.0006589497036281395
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2046,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 198,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 668,
+    "true_label": 1,
+    "excerpt": "From: Desiree_Bradley@mindlink.bc.ca (Desiree Bradley)\nSubject: Doing the work of God??!!)\nOrganization: MIND LINK! - British Columbia, Canada\nLines: 33\n\nAs our local.religion.christian BBS group seems moribund, I'm posting here.\n\nOn one of the Sundays just before Easter I went to church.  The sermon was\nbased on a story in the Book of Joshua.  (Th"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9918233872443324,
+    "surrogate_probability": 0.9958465821689292,
+    "heldout_weighted_r2": 0.2466685140008158,
+    "features": [
+      {
+        "word": "christ",
+        "weight": 0.024553581210350083
+      },
+      {
+        "word": "you",
+        "weight": -0.017512849011292724
+      },
+      {
+        "word": "of",
+        "weight": 0.013644174151806486
+      },
+      {
+        "word": "bible",
+        "weight": -0.01309209384127626
+      },
+      {
+        "word": "his",
+        "weight": 0.01415742181261218
+      },
+      {
+        "word": "christians",
+        "weight": 0.018925112385291126
+      },
+      {
+        "word": "we",
+        "weight": 0.016905285972576452
+      },
+      {
+        "word": "lord",
+        "weight": 0.014972737655177005
+      },
+      {
+        "word": "news",
+        "weight": -0.0110387882077394
+      },
+      {
+        "word": "pastor",
+        "weight": 0.012215776356977577
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2047,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 130,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 383,
+    "true_label": 1,
+    "excerpt": "From: aaron@binah.cc.brandeis.edu (Scott Aaron)\nSubject: Re: iterations of the bible\nReply-To: aaron@binah.cc.brandeis.edu\nOrganization: Brandeis University\nLines: 24\n\nOFM replies to a question on the multiplicity of translations of the bible,\n\n>As far as I know, no Christians\n>believe that the process of copying manuscripts or the process of\n>tran"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.9934985046800744,
+    "surrogate_probability": 0.9946446599886878,
+    "heldout_weighted_r2": 0.41365381556952807,
+    "features": [
+      {
+        "word": "am",
+        "weight": 0.017138146650093028
+      },
+      {
+        "word": "church",
+        "weight": 0.010469008540565762
+      },
+      {
+        "word": "their",
+        "weight": -0.004807596489923599
+      },
+      {
+        "word": "an",
+        "weight": -0.005103222978900718
+      },
+      {
+        "word": "of",
+        "weight": 0.00582955798434179
+      },
+      {
+        "word": "mr",
+        "weight": -0.0037021589352828664
+      },
+      {
+        "word": "this",
+        "weight": 0.006357594024083863
+      },
+      {
+        "word": "lost",
+        "weight": 0.008325968346988429
+      },
+      {
+        "word": "about",
+        "weight": 0.004860834776789953
+      },
+      {
+        "word": "prophet",
+        "weight": -0.0024329927027032625
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2048,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 128,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 1022,
+    "true_label": 1,
+    "excerpt": "From: JEK@cu.nih.gov\nSubject: about Eliz C Prophet\nLines: 21\n\nRob Butera asks about a book called THE LOST YEARS OF JESUS, by\nElizabeth Clare Prophet.\n\nI do not know the book. However, Miss Prophet is the leader of a\ngroup (The Church Universal and Triumphant) derived from the I AM\ngroup founded by a Mr. Ballard who began his mission in the 1930's\n"
+  },
+  {
+    "class_idx": 1,
+    "black_box_probability": 0.8044564524863602,
+    "surrogate_probability": 0.7963041823114402,
+    "heldout_weighted_r2": 0.32436928351178684,
+    "features": [
+      {
+        "word": "christian",
+        "weight": 0.17435480689456753
+      },
+      {
+        "word": "religious",
+        "weight": -0.11345716064547202
+      },
+      {
+        "word": "you",
+        "weight": -0.10737926300579448
+      },
+      {
+        "word": "warwick",
+        "weight": -0.0973074710809074
+      },
+      {
+        "word": "to",
+        "weight": 0.07115974882696342
+      },
+      {
+        "word": "about",
+        "weight": 0.0755141944511457
+      },
+      {
+        "word": "how",
+        "weight": 0.06513152075155836
+      },
+      {
+        "word": "religion",
+        "weight": -0.04051614217514459
+      },
+      {
+        "word": "god",
+        "weight": 0.056145140312862246
+      },
+      {
+        "word": "people",
+        "weight": -0.060705683592519245
+      }
+    ],
+    "num_samples": 600,
+    "seed": 2049,
+    "kernel_width": 0.25,
+    "alpha": 1.0,
+    "max_words": 200,
+    "n_perturbed_words": 200,
+    "selection": "absolute Ridge coefficients then Ridge refit",
+    "train_index": 631,
+    "true_label": 1,
+    "excerpt": "From: mauaf@csv.warwick.ac.uk (Mr P D Simmons)\nSubject: Why religion and which religion?\nOrganization: Computing Services, University of Warwick, UK\nLines: 46\n\n\n        My family has never been particularly religious - singing Christmas\ncarols is about the limit for them. Thus I've never really believed in God and\nheaven, although I don't actually "
+  }
+]

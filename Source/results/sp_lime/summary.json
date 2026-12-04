@@ -1,0 +1,115 @@
+{
+  "source": "Source/results/text_lime/explanations.json",
+  "scope": "Adapted SP-LIME on validation text explanations; NOT original human-subject experiments",
+  "algorithm": "Ribeiro et al. 2016 Section 4: W_ij=abs(local weight), I_j=sqrt(sum_i W_ij), greedy weighted feature coverage",
+  "n_explanations": 24,
+  "n_unique_words": 163,
+  "seed": 2026,
+  "random_trials": 1000,
+  "budgets": [
+    {
+      "budget": 1,
+      "n_selected": 1,
+      "sp_coverage": 3.81245949,
+      "sp_coverage_pct": 17.93973,
+      "random_mean_coverage": 2.02267414,
+      "random_mean_pct": 9.5178,
+      "random_std_coverage": 0.8179286,
+      "random_p025": 0.60488728,
+      "random_p975": 3.81245949,
+      "sp_minus_random_mean": 1.78978535,
+      "selected_rows": [
+        1
+      ],
+      "marginal_trace": [
+        3.81245949
+      ]
+    },
+    {
+      "budget": 3,
+      "n_selected": 3,
+      "sp_coverage": 8.33736547,
+      "sp_coverage_pct": 39.2319,
+      "random_mean_coverage": 5.05215775,
+      "random_mean_pct": 23.77319,
+      "random_std_coverage": 1.03097258,
+      "random_p025": 3.27058203,
+      "random_p975": 7.01837835,
+      "sp_minus_random_mean": 3.28520771,
+      "selected_rows": [
+        1,
+        23,
+        2
+      ],
+      "marginal_trace": [
+        3.81245949,
+        6.55080759,
+        8.33736547
+      ]
+    },
+    {
+      "budget": 5,
+      "n_selected": 5,
+      "sp_coverage": 11.33437935,
+      "sp_coverage_pct": 53.33451,
+      "random_mean_coverage": 7.5017659,
+      "random_mean_pct": 35.29995,
+      "random_std_coverage": 1.01988292,
+      "random_p025": 5.52445949,
+      "random_p975": 9.44849341,
+      "sp_minus_random_mean": 3.83261345,
+      "selected_rows": [
+        1,
+        23,
+        2,
+        11,
+        8
+      ],
+      "marginal_trace": [
+        3.81245949,
+        6.55080759,
+        8.33736547,
+        9.8903965,
+        11.33437935
+      ]
+    },
+    {
+      "budget": 10,
+      "n_selected": 10,
+      "sp_coverage": 16.21406471,
+      "sp_coverage_pct": 76.29612,
+      "random_mean_coverage": 12.23104083,
+      "random_mean_pct": 57.55379,
+      "random_std_coverage": 0.97882457,
+      "random_p025": 10.29134468,
+      "random_p975": 14.10560795,
+      "sp_minus_random_mean": 3.98302388,
+      "selected_rows": [
+        1,
+        23,
+        2,
+        11,
+        8,
+        7,
+        4,
+        12,
+        15,
+        5
+      ],
+      "marginal_trace": [
+        3.81245949,
+        6.55080759,
+        8.33736547,
+        9.8903965,
+        11.33437935,
+        12.50632033,
+        13.48978744,
+        14.4577411,
+        15.34061432,
+        16.21406471
+      ]
+    }
+  ],
+  "python": "3.13.1",
+  "human_study_status": "Not conducted; no participant responses in this experiment"
+}

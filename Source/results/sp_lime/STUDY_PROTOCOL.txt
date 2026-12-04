@@ -1,0 +1,19 @@
+ADAPTED USER STUDY (NOT THE ORIGINAL KDD 2016 STUDY)
+Goal: compare perceived helpfulness and model-understanding after seeing 5 LIME
+explanations chosen by SP-LIME (condition A) or random sampling (condition B).
+Participant allocation: alternate anonymous IDs to A/B before presenting packets;
+assign each participant to exactly one condition (between-subjects). Do not
+show the condition-selection algorithm to participants before rating.
+Before collecting answers, obtain informed, voluntary agreement. Do not record
+names, emails, IP addresses, or other identifiers. Anonymous IDs only.
+For each of the five cases, show the available text_excerpt, top_words and
+model probability from study_packets.json. The excerpt is short and may contain
+public historical newsgroup metadata; inspect before showing participants. Explain that weights are LOCAL associations, not causation.
+Ask: (1) How helpful is this explanation? 1-5 (2) How well does it help you
+understand the model? 1-5 (3) Do you suspect reliance on metadata? 0/1.
+Record elapsed seconds and consent_yes=yes for every completed response row.
+Use one row per case; case_order=1..5. No simulated responses permitted.
+This test DOES NOT establish actual classifier trustworthiness, human trust
+calibration, ground-truth feature necessity, or replicate the author's setup.
+Comparison is descriptive and participants are independent units of analysis.
+Run: py -3.14 Source\user_study.py analyze

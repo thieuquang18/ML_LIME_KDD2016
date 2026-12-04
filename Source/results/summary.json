@@ -1,0 +1,87 @@
+{
+  "paper": "Ribeiro, Singh, Guestrin, KDD 2016",
+  "replication_scope": "adapted core experiment; not the original datasets or human study",
+  "seeds": [
+    7,
+    17,
+    27,
+    37,
+    47,
+    57,
+    67,
+    77
+  ],
+  "data": "synthetic credit-like (no personal or bank data)",
+  "n_training": 1050,
+  "n_validation": 400,
+  "n_deployment": 900,
+  "n_features": 6,
+  "n_trees": 65,
+  "mean": {
+    "all_validation_acc": 0.929375,
+    "all_deployment_acc": 0.686111,
+    "all_deployment_auc": 0.801789,
+    "no_shortcut_validation_acc": 0.8625,
+    "no_shortcut_deployment_acc": 0.867639,
+    "no_shortcut_deployment_auc": 0.946862
+  },
+  "std": {
+    "all_validation_acc": 0.01067,
+    "all_deployment_acc": 0.024191,
+    "all_deployment_auc": 0.021998,
+    "no_shortcut_validation_acc": 0.019911,
+    "no_shortcut_deployment_acc": 0.01373,
+    "no_shortcut_deployment_auc": 0.00835
+  },
+  "local_example": {
+    "x": [
+      -0.5059581049962446,
+      -1.2827768907808548,
+      -0.9917612514756958,
+      -0.8210675928511476,
+      1.1296060821600946,
+      1.0
+    ],
+    "r2": 0.9236784160174073,
+    "black_box_probability": 0.8979571395983313,
+    "surrogate_probability": 0.7825963454348827,
+    "explanation": [
+      {
+        "feature": "Thu nhập",
+        "weight": 0.11487728343317082,
+        "selected": true
+      },
+      {
+        "feature": "Tỷ lệ nợ",
+        "weight": -0.11413693017058667,
+        "selected": true
+      },
+      {
+        "feature": "Lịch sử trả nợ",
+        "weight": 0.07372531073563253,
+        "selected": true
+      },
+      {
+        "feature": "Thâm niên",
+        "weight": 0.0,
+        "selected": false
+      },
+      {
+        "feature": "Tiết kiệm",
+        "weight": 0.0,
+        "selected": false
+      },
+      {
+        "feature": "Mã chiến dịch (giả)",
+        "weight": 0.27443056961568674,
+        "selected": true
+      }
+    ]
+  },
+  "software": {
+    "python": "3.13.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "duration_seconds": 2.27
+}

@@ -1,0 +1,3 @@
+﻿model,n_train,n_test,n_religion,newsgroups_accuracy,religion_accuracy,cv_accuracy,best_C,best_gamma
+original,1079,717,1821,0.9302649930264993,0.5820977484898407,0.9823841947797379,10.0,scale
+cleaned_headers,1079,717,1821,0.796373779637378,0.6490939044481054,0.8396678015062417,10.0,scale

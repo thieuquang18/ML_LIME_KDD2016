@@ -1,0 +1,502 @@
+[
+  {
+    "condition": "A",
+    "case_order": 1,
+    "validation_row": 1,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.6958,
+    "top_words": [
+      {
+        "word": "or",
+        "weight": 0.149461604710914
+      },
+      {
+        "word": "it",
+        "weight": 0.1455035242521398
+      },
+      {
+        "word": "to",
+        "weight": -0.1023091397418251
+      },
+      {
+        "word": "christianity",
+        "weight": -0.10637700662203535
+      },
+      {
+        "word": "christians",
+        "weight": -0.08068859014666911
+      },
+      {
+        "word": "sandvik",
+        "weight": 0.09713422578761494
+      },
+      {
+        "word": "of",
+        "weight": -0.05798429739281922
+      },
+      {
+        "word": "their",
+        "weight": 0.11368128839621437
+      },
+      {
+        "word": "with",
+        "weight": -0.054493245839415526
+      },
+      {
+        "word": "people",
+        "weight": 0.06878620265187296
+      }
+    ],
+    "text_excerpt": "From: [email]\nSubject: Re: thoughts on christians\nOrganization: Macalester College\nLines: 94\n\nIn article <[email]>, [email] (Tan Chade Meng - dan) writes:\n> [email] (Kent Sandvik) writes:\n> : In article <1q338l$[email]."
+  },
+  {
+    "condition": "A",
+    "case_order": 2,
+    "validation_row": 23,
+    "explained_class_idx": 1,
+    "predicted_probability": 0.8045,
+    "top_words": [
+      {
+        "word": "christian",
+        "weight": 0.17435480689456753
+      },
+      {
+        "word": "religious",
+        "weight": -0.11345716064547202
+      },
+      {
+        "word": "you",
+        "weight": -0.10737926300579448
+      },
+      {
+        "word": "warwick",
+        "weight": -0.0973074710809074
+      },
+      {
+        "word": "to",
+        "weight": 0.07115974882696342
+      },
+      {
+        "word": "about",
+        "weight": 0.0755141944511457
+      },
+      {
+        "word": "how",
+        "weight": 0.06513152075155836
+      },
+      {
+        "word": "religion",
+        "weight": -0.04051614217514459
+      },
+      {
+        "word": "god",
+        "weight": 0.056145140312862246
+      },
+      {
+        "word": "people",
+        "weight": -0.060705683592519245
+      }
+    ],
+    "text_excerpt": "From: [email] (Mr P D Simmons)\nSubject: Why religion and which religion?\nOrganization: Computing Services, University of Warwick, UK\nLines: 46\n\n\n        My family has never been particularly religious - singing Christmas\ncarols is about the limit for them. Thus I've never really beli"
+  },
+  {
+    "condition": "A",
+    "case_order": 3,
+    "validation_row": 2,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.9209,
+    "top_words": [
+      {
+        "word": "faq",
+        "weight": 0.08568281053551323
+      },
+      {
+        "word": "of",
+        "weight": -0.04212530391757077
+      },
+      {
+        "word": "east",
+        "weight": 0.0625318741729746
+      },
+      {
+        "word": "uk",
+        "weight": 0.07476198574721049
+      },
+      {
+        "word": "bruce",
+        "weight": -0.05895041326809811
+      },
+      {
+        "word": "christian",
+        "weight": -0.04538266265514234
+      },
+      {
+        "word": "host",
+        "weight": 0.053966676252841364
+      },
+      {
+        "word": "liverpool",
+        "weight": -0.04415331243288952
+      },
+      {
+        "word": "it",
+        "weight": 0.043636296985817495
+      },
+      {
+        "word": "psilink",
+        "weight": 0.06088925296137908
+      }
+    ],
+    "text_excerpt": "From: \"Robert Knowles\" <[email]>\nSubject: Re: Suggestion for \"resources\" FAQ\nIn-Reply-To: <[email]>\nNntp-Posting-Host: 127.0.0.1\nOrganization: Kupajava, East of Krakatoa\nX-Mailer: PSILink-DOS (3.3)\nLines: 34\n\n>DATE:   Mon, 19 Apr 1993 15:01:10 GMT\n>FROM:   Bruce Stephen"
+  },
+  {
+    "condition": "A",
+    "case_order": 4,
+    "validation_row": 11,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.9952,
+    "top_words": [
+      {
+        "word": "system",
+        "weight": 0.07579683816878449
+      },
+      {
+        "word": "we",
+        "weight": -0.05630559991077247
+      },
+      {
+        "word": "murder",
+        "weight": 0.036398071508719494
+      },
+      {
+        "word": "is",
+        "weight": 0.03415670403323263
+      },
+      {
+        "word": "you",
+        "weight": 0.034092038015731095
+      },
+      {
+        "word": "society",
+        "weight": 0.03140823661304073
+      },
+      {
+        "word": "livesey",
+        "weight": 0.01874279055485709
+      },
+      {
+        "word": "the",
+        "weight": -0.013834360858090986
+      },
+      {
+        "word": "sooner",
+        "weight": 0.018374319088397525
+      },
+      {
+        "word": "to",
+        "weight": -0.012657947836811855
+      }
+    ],
+    "text_excerpt": "From: [email] (Keith Allan Schneider)\nSubject: Re: <Political Atheists?\nOrganization: California Institute of Technology, Pasadena\nLines: 191\nNNTP-Posting-Host: punisher.caltech.edu\n\n[email] (Jon Livesey) writes:\n\n>Much though it might be fun to debate capital punis"
+  },
+  {
+    "condition": "A",
+    "case_order": 5,
+    "validation_row": 8,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.998,
+    "top_words": [
+      {
+        "word": "science",
+        "weight": 0.023437141362163547
+      },
+      {
+        "word": "koran",
+        "weight": 0.031208358423285662
+      },
+      {
+        "word": "qur",
+        "weight": 0.02782321477714104
+      },
+      {
+        "word": "an",
+        "weight": 0.018430847574070413
+      },
+      {
+        "word": "has",
+        "weight": -0.014330268650649194
+      },
+      {
+        "word": "gmt",
+        "weight": 0.014765299718547682
+      },
+      {
+        "word": "may",
+        "weight": -0.014156633116994234
+      },
+      {
+        "word": "nrl",
+        "weight": 0.012428852207808434
+      },
+      {
+        "word": "little",
+        "weight": 0.015718148876837906
+      },
+      {
+        "word": "islam",
+        "weight": 0.0200601476155086
+      }
+    ],
+    "text_excerpt": "From: \"Robert Knowles\" <[email]>\nSubject: Re: Islam And Scientific Predictions (was\nIn-Reply-To: <[email]>\nNntp-Posting-Host: 127.0.0.1\nOrganization: Kupajava, East of Krakatoa\nX-Mailer: PSILink-DOS (3.3)\nLines: 35\n\n>DATE:   Fri, 16 Apr 1993 15:23:54 GMT\n>FROM:   Umar K"
+  },
+  {
+    "condition": "B",
+    "case_order": 1,
+    "validation_row": 1,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.6958,
+    "top_words": [
+      {
+        "word": "or",
+        "weight": 0.149461604710914
+      },
+      {
+        "word": "it",
+        "weight": 0.1455035242521398
+      },
+      {
+        "word": "to",
+        "weight": -0.1023091397418251
+      },
+      {
+        "word": "christianity",
+        "weight": -0.10637700662203535
+      },
+      {
+        "word": "christians",
+        "weight": -0.08068859014666911
+      },
+      {
+        "word": "sandvik",
+        "weight": 0.09713422578761494
+      },
+      {
+        "word": "of",
+        "weight": -0.05798429739281922
+      },
+      {
+        "word": "their",
+        "weight": 0.11368128839621437
+      },
+      {
+        "word": "with",
+        "weight": -0.054493245839415526
+      },
+      {
+        "word": "people",
+        "weight": 0.06878620265187296
+      }
+    ],
+    "text_excerpt": "From: [email]\nSubject: Re: thoughts on christians\nOrganization: Macalester College\nLines: 94\n\nIn article <[email]>, [email] (Tan Chade Meng - dan) writes:\n> [email] (Kent Sandvik) writes:\n> : In article <1q338l$[email]."
+  },
+  {
+    "condition": "B",
+    "case_order": 2,
+    "validation_row": 16,
+    "explained_class_idx": 1,
+    "predicted_probability": 1.0,
+    "top_words": [
+      {
+        "word": "we",
+        "weight": 0.005045257905126867
+      },
+      {
+        "word": "liturgy",
+        "weight": 0.005593383339788916
+      },
+      {
+        "word": "it",
+        "weight": -0.0018141262338279153
+      },
+      {
+        "word": "fact",
+        "weight": -0.0020626242624173026
+      },
+      {
+        "word": "to",
+        "weight": 0.002606199296079287
+      },
+      {
+        "word": "and",
+        "weight": 0.002526611442437629
+      },
+      {
+        "word": "up",
+        "weight": -0.0013746015099665818
+      },
+      {
+        "word": "role",
+        "weight": 0.003045887924709397
+      },
+      {
+        "word": "or",
+        "weight": -0.002033800748049771
+      },
+      {
+        "word": "of",
+        "weight": 0.0032007362458925425
+      }
+    ],
+    "text_excerpt": "From: [email] (John E Murray)\nSubject: quality of Catholic liturgy\nOrganization: The Ohio State University\nLines: 37\n\nI would like the opinion of netters on a subject that has been bothering my\nwife and me lately: liturgy, in particular, Catholic liturgy.  In the last few\n"
+  },
+  {
+    "condition": "B",
+    "case_order": 3,
+    "validation_row": 7,
+    "explained_class_idx": 0,
+    "predicted_probability": 0.9997,
+    "top_words": [
+      {
+        "word": "saturn",
+        "weight": 0.01783481345429211
+      },
+      {
+        "word": "church",
+        "weight": -0.016641599760444537
+      },
+      {
+        "word": "tammy",
+        "weight": 0.018811106213023565
+      },
+      {
+        "word": "pope",
+        "weight": 0.018116833807625684
+      },
+      {
+        "word": "wwc",
+        "weight": 0.013808112597083543
+      },
+      {
+        "word": "de",
+        "weight": 0.012277009979174879
+      },
+      {
+        "word": "rise",
+        "weight": -0.004265181246661264
+      },
+      {
+        "word": "rc",
+        "weight": -0.003513272594588476
+      },
+      {
+        "word": "dbstu1",
+        "weight": 0.01490196729739192
+      },
+      {
+        "word": "countries",
+        "weight": 0.01327549157507292
+      }
+    ],
+    "text_excerpt": "From: [email] (Tammy R Healy)\nSubject: Re: ISLAM: a clearer view\nLines: 25\nOrganization: Walla Walla College\nLines: 25\n\nIn article <[email]> [email] (Benedikt Rosenau) writes:\n>From: [email] (Benedikt Rosenau)\n>Subje"
+  },
+  {
+    "condition": "B",
+    "case_order": 4,
+    "validation_row": 6,
+    "explained_class_idx": 0,
+    "predicted_probability": 1.0,
+    "top_words": [
+      {
+        "word": "dcs",
+        "weight": -0.001847839016007518
+      },
+      {
+        "word": "replenished",
+        "weight": -0.0005725476849561732
+      },
+      {
+        "word": "the",
+        "weight": -0.0006249641664675961
+      },
+      {
+        "word": "simon",
+        "weight": 0.0022781061627037908
+      },
+      {
+        "word": "keith",
+        "weight": 0.002840712042437214
+      },
+      {
+        "word": "favorite",
+        "weight": 0.002087979873206873
+      },
+      {
+        "word": "satan",
+        "weight": 0.0024975507743063836
+      },
+      {
+        "word": "alt",
+        "weight": 0.002546963277962582
+      },
+      {
+        "word": "warwick",
+        "weight": 0.0019768628463266817
+      },
+      {
+        "word": "he",
+        "weight": -0.00023723603959078352
+      }
+    ],
+    "text_excerpt": "Subject: Re: islamic authority over women\nFrom: [email] (Keith M. Ryan)\nOrganization: Case Western Reserve University\nNNTP-Posting-Host: b64635.student.cwru.edu\nLines: 29\n\nIn article <[email]> [email] (Simon Clippingdale) writes:\n\n>For the guy"
+  },
+  {
+    "condition": "B",
+    "case_order": 5,
+    "validation_row": 18,
+    "explained_class_idx": 1,
+    "predicted_probability": 0.997,
+    "top_words": [
+      {
+        "word": "bruce",
+        "weight": 0.006831519432629048
+      },
+      {
+        "word": "uk",
+        "weight": -0.005446958997527826
+      },
+      {
+        "word": "values",
+        "weight": -0.004708408893348863
+      },
+      {
+        "word": "abstinence",
+        "weight": 0.005278191450938405
+      },
+      {
+        "word": "liverpool",
+        "weight": 0.004794515906009554
+      },
+      {
+        "word": "am",
+        "weight": 0.00623550537731231
+      },
+      {
+        "word": "to",
+        "weight": 0.00456633479263194
+      },
+      {
+        "word": "please",
+        "weight": 0.004977596462101641
+      },
+      {
+        "word": "education",
+        "weight": 0.004529719153001087
+      },
+      {
+        "word": "email",
+        "weight": 0.0038544604709817663
+      }
+    ],
+    "text_excerpt": "From: [email] (Bruce Stephens)\nSubject: Re: sex education\nOrganization: The University of Liverpool\nLines: 22\n\nJoe Kellett ([email]) wrote:\n[bits deleted]\n> I am told that Planned Parenthood/SIECUS-style \"values-free\" methods, that\n> teach contraceptive technology and advise kids"
+  }
+]

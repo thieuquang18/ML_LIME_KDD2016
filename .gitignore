@@ -1,0 +1,62 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# Report dang hieu chinh - KHONG PUSH
+/Report.tex
+/REPORT_IEEE.tex
+/Report.pdf
+/Report_IEEE.pdf
+/text_lime_addendum.tex
+/sp_lime_results.tex
+/BUILD_REPORT_WINDOWS.cmd
+/CHANGES_AND_REQUIREMENTS.md
+/Source/build_sp_lime_report.py
+/Fonts/
+
+# Video va tai san khong phai ma nguon
+/Video/
+/url.txt
+/Manim/media/
+
+# File build tam
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bak
+*.tmp
+
+# Local machine information
+/Source/results/local_environment.json
+
+# W&B
+wandb/
+
+/Report.pdf
+/Report_IEEE.pdf
+/Report.tex
+/REPORT_IEEE.tex
+/text_lime_addendum.tex
+/sp_lime_results.tex
+/BUILD_REPORT_WINDOWS.cmd
+/Source/build_sp_lime_report.py
+/url.txt
+/Video/
+/CHANGES_AND_REQUIREMENTS.md
+/Source/results/local_environment.json
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+wandb/
+Manim/media/

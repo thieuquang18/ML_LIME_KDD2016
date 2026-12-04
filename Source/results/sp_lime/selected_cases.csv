@@ -1,0 +1,6 @@
+﻿rank,row_index,train_index,true_label,explained_class,heldout_weighted_r2,words
+1,1,572,0,0,0.47986310305075675,or; it; to; christianity; christians; sandvik; of; their; with; people
+2,23,631,1,1,0.32436928351178684,christian; religious; you; warwick; to; about; how; religion; god; people
+3,2,776,0,0,0.40573143996290584,faq; of; east; uk; bruce; christian; host; liverpool; it; psilink
+4,11,308,0,0,0.3902570343743237,system; we; murder; is; you; society; livesey; the; sooner; to
+5,8,919,0,0,0.26437343763587795,science; koran; qur; an; has; gmt; may; nrl; little; islam

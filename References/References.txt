@@ -1,0 +1,6 @@
+Ribeiro, M. T.; Singh, S.; Guestrin, C. (2016). "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD 2016, pp. 1135-1144.
+DOI (official): https://doi.org/10.1145/2939672.2939778
+Public arXiv manuscript: https://arxiv.org/abs/1602.04938
+KDD page: https://www.kdd.org/kdd2016/subtopic/view/why-should-i-trust-you-explaining-the-predictions-of-any-classifier
+Official experiment code: https://github.com/marcotcr/lime-experiments
+Official package: https://github.com/marcotcr/lime

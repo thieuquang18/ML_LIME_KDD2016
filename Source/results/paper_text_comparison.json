@@ -1,0 +1,40 @@
+{
+  "scope": "near-paper comparison; not exact replication",
+  "paper_original_pct": [
+    94.0,
+    57.3
+  ],
+  "paper_cleaned_pct": [
+    88.6,
+    69.0
+  ],
+  "external_counts": [
+    820,
+    1001
+  ],
+  "source": "https://raw.githubusercontent.com/marcotcr/lime-experiments/master/religion_dataset.tar.gz",
+  "results": [
+    {
+      "model": "original",
+      "n_train": 1079,
+      "n_test": 717,
+      "n_religion": 1821,
+      "newsgroups_accuracy": 0.9302649930264993,
+      "religion_accuracy": 0.5820977484898407,
+      "cv_accuracy": 0.9823841947797379,
+      "best_C": 10.0,
+      "best_gamma": "scale"
+    },
+    {
+      "model": "cleaned_headers",
+      "n_train": 1079,
+      "n_test": 717,
+      "n_religion": 1821,
+      "newsgroups_accuracy": 0.796373779637378,
+      "religion_accuracy": 0.6490939044481054,
+      "cv_accuracy": 0.8396678015062417,
+      "best_C": 10.0,
+      "best_gamma": "scale"
+    }
+  ]
+}

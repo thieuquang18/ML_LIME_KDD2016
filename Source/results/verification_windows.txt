@@ -1,0 +1,5 @@
+﻿Windows verification
+Python: 3.13.17
+Compileall: PASS
+Pytest: 17 passed
+Status: PASS

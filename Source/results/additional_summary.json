@@ -1,0 +1,17 @@
+{
+  "sample_count": 96,
+  "shortcut_top1_rate": 0.9479166666666666,
+  "shortcut_top4_rate": 1.0,
+  "local_r2_mean": 0.8573224223818103,
+  "local_r2_min": 0.6243141840990217,
+  "top4_jaccard_mean": 0.97,
+  "legitimate_feature_ablation_acc": 0.6498888888888888,
+  "n_legitimate_ablation_models": 40,
+  "parameters": {
+    "cases_per_seed": 12,
+    "sample_size": 700,
+    "kernel_width": 1.8,
+    "top_k": 4,
+    "replicates_for_stability": 5
+  }
+}
