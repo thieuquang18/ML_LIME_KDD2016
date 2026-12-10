@@ -42,6 +42,7 @@ def test_lime_rejects_wrong_shape():
 def test_local_fidelity():
     bg = np.random.default_rng(1).normal(size=(400, 2))
     e = explain_tabular(pred, [.2, -.4], bg, top_k=2, seed=2)
+    assert e.fidelity_r2 is not None
     assert e.fidelity_r2 > .90
 
 

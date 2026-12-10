@@ -7,6 +7,7 @@ from collections import defaultdict
 import numpy as np
 import sklearn
 from sklearn.datasets import fetch_20newsgroups
+from sklearn.utils import Bunch
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -25,8 +26,12 @@ def pipeline():
 
 def main():
     start=time.perf_counter();OUT.mkdir(parents=True,exist_ok=True)
-    train=fetch_20newsgroups(subset='train',categories=CATEGORIES)
-    train_clean=fetch_20newsgroups(subset='train',categories=CATEGORIES,remove=('headers','footers','quotes'))
+    train=fetch_20newsgroups(subset='train',categories=CATEGORIES, return_X_y=False)
+    if not isinstance(train, Bunch):
+        raise TypeError('Expected sklearn Bunch')
+    train_clean=fetch_20newsgroups(subset='train',categories=CATEGORIES,remove=('headers','footers','quotes'), return_X_y=False)
+    if not isinstance(train_clean, Bunch):
+        raise TypeError('Expected sklearn Bunch')
     fit_idx,val_idx=train_test_split(np.arange(len(train.data)),test_size=.2,
                                    random_state=SEED,stratify=train.target)
     search=GridSearchCV(pipeline(),{'svm__C':[1.,10.], 'svm__gamma':['scale',.1]},cv=3,n_jobs=1)
@@ -55,15 +60,19 @@ def main():
                 scores[row['word']]+=abs(row['weight']);counts[row['word']]+=1
     selected=sorted(scores,key=lambda w:(-scores[w],w))[:10]
     if not selected: raise RuntimeError('No metadata candidate selected; do not invent a removal list')
-    frozen={'seed':SEED,'fit_indices':fit_idx.tolist(),'validation_indices':val_idx.tolist(),
+    frozen={'seed':SEED,'fit_indices':np.asarray(fit_idx).tolist(),'validation_indices':np.asarray(val_idx).tolist(),
             'explanation_indices':cases,'best_params':search.best_params_,
             'rule':'Top 10 summed absolute LIME weights among tokens in >=3 fitting headers and <=1 fitting bodies',
             'selected_words':[{'word':w,'score':scores[w],'appearances':counts[w]} for w in selected]}
     (OUT/'selection.json').write_text(json.dumps(frozen,ensure_ascii=False,indent=2),encoding='utf-8')
     (OUT/'explanations.json').write_text(json.dumps(examples,ensure_ascii=False,indent=2),encoding='utf-8')
     # Selection is now frozen, before loading either test set.
-    test=fetch_20newsgroups(subset='test',categories=CATEGORIES)
-    test_clean=fetch_20newsgroups(subset='test',categories=CATEGORIES,remove=('headers','footers','quotes'))
+    test=fetch_20newsgroups(subset='test',categories=CATEGORIES, return_X_y=False)
+    if not isinstance(test, Bunch):
+        raise TypeError('Expected sklearn Bunch')
+    test_clean=fetch_20newsgroups(subset='test',categories=CATEGORIES,remove=('headers','footers','quotes'), return_X_y=False)
+    if not isinstance(test_clean, Bunch):
+        raise TypeError('Expected sklearn Bunch')
     web,labels,counts_web=religion_webpages()
     configurations=[('original',train.data,test.data,web),
                     ('cleaned_metadata',train_clean.data,test_clean.data,web),

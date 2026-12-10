@@ -12,7 +12,7 @@
 ## Thành viên nhóm
 
 | STT | Họ và tên | MSSV |
-|---:|---|---|
+| ---: | --- | --- |
 | 1 | Thiều Quang (Nhóm trưởng) | 24127114 |
 | 2 | Nguyễn Hải Trọng | 24127311 |
 | 3 | Nguyễn Vũ Thiên Khanh | 24127416 |
@@ -47,7 +47,7 @@ và khả năng khái quát khi phân phối dữ liệu thay đổi.
 Các thư viện chính:
 
 | Thư viện | Phiên bản |
-|---|---|
+| --- | --- |
 | NumPy | 2.3.5 |
 | SciPy | 1.17.0 |
 | scikit-learn | 1.8.0 |
@@ -67,7 +67,7 @@ nếu Python 3.13 đã được thiết lập.
 ## 3. Cấu trúc thư mục
 
 | Thành phần | Nội dung |
-|---|---|
+| --- | --- |
 | [Source/](Source/README.md) | Mã nguồn thuật toán và thực nghiệm |
 | Source/tests/ | Các chương trình kiểm thử |
 | Source/results/ | Kết quả CSV, JSON và biểu đồ |
@@ -117,7 +117,7 @@ Kiểm tra cú pháp và chạy toàn bộ kiểm thử đơn vị:
 Kết quả kiểm thử phiên bản cuối:
 
 | Môi trường | Kết quả |
-|---|---|
+| --- | --- |
 | Windows cục bộ | 32/32 đạt |
 | GitHub Actions – Windows | 32/32 đạt |
 | GitHub Actions – Ubuntu | 32/32 đạt |
@@ -188,7 +188,7 @@ Có thể thiết lập biến môi trường WANDB_ENTITY
 nghiên cứu của Ribeiro và cộng sự (KDD 2016).
 
 | Phương pháp | Nội dung triển khai |
-|---|---|
+| --- | --- |
 | LIME dạng bảng | Giải thích dự đoán trên dữ liệu dạng bảng |
 | Text-LIME | Giải thích dự đoán phân loại văn bản |
 | SP-LIME | Lựa chọn tập lời giải thích đại diện |
@@ -215,7 +215,7 @@ hình ảnh hoặc nghiên cứu với người tham gia.
 ### 10.1. Tổng hợp kết quả chính
 
 | Chỉ số đánh giá | Kết quả |
-|---|---:|
+| --- | ---: |
 | R² cục bộ trên mẫu khớp của LIME dạng bảng | 0,8573 |
 | Biến giả đứng đầu | 94,79% |
 | Biến giả thuộc 4 đặc trưng được chọn | 100,00% |
@@ -263,7 +263,7 @@ Nhóm thực hiện đối chiếu độ chính xác phân loại
 trên 20 Newsgroups và tập dữ liệu Religion.
 
 | Cấu hình | Dữ liệu | Bài báo (%) | Nhóm (%) | Sai lệch (điểm %) |
-|---|---|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: |
 | Nguyên bản | 20 Newsgroups | 94,00 | 93,03 | -0,97 |
 | Nguyên bản | Religion | 57,30 | 58,21 | +0,91 |
 | Bỏ phần đầu, chân và trích dẫn thư | 20 Newsgroups | 88,60 | 79,64 | -8,96 |
@@ -289,7 +289,7 @@ Thiết lập thực nghiệm:
 - Tối đa 4 đặc trưng cho mỗi lời giải thích.
 
 | Phương pháp | R² huấn luyện | R² ngoài mẫu | Sai số tuyệt đối trung bình ngoài mẫu (MAE) |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | Ridge + Top-K | 0,873575 | 0,869838 | 0,066715 |
 | đường nghiệm LASSO + Ridge | 0,873582 | 0,869524 | 0,066805 |
 | K-LASSO + WLS | 0,873582 | 0,869522 | 0,066805 |
@@ -361,7 +361,7 @@ Kỷ yếu Hội nghị quốc tế ACM SIGKDD lần thứ 22 về khám phá tr
 ## 16. Liên kết đồ án
 
 | Thành phần | Đường dẫn |
-|---|---|
+| --- | --- |
 | Kho mã nguồn GitHub | [Xem toàn bộ đồ án](https://github.com/thieuquang18/ML_LIME_KDD2016) |
 | Video thuyết trình YouTube | [Xem video Manim](https://www.youtube.com/watch?v=7r4DEWiFIFM) |
 | Báo cáo chính thức | [Report.pdf](Report.pdf) |
