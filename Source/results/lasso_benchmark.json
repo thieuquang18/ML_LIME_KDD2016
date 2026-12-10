@@ -1,0 +1,27 @@
+{
+  "scope": "Controlled LASSO-path comparison",
+  "n_cases": 96,
+  "n_seeds": 8,
+  "training_perturbations": 700,
+  "heldout_perturbations": 350,
+  "max_features": 4,
+  "python": "3.13.17",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "methods": {
+    "ridge_top_k": {
+      "train_r2": 0.8735754850022217,
+      "heldout_r2": 0.8698383161011591,
+      "heldout_mae": 0.06671501453471573,
+      "shortcut_selected": 1.0,
+      "n_features": 4.0
+    },
+    "lasso_path": {
+      "train_r2": 0.8735821381996175,
+      "heldout_r2": 0.869524309297109,
+      "heldout_mae": 0.06680487180721484,
+      "shortcut_selected": 1.0,
+      "n_features": 4.0
+    }
+  }
+}

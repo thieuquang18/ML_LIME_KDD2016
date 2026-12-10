@@ -1,5 +1,13 @@
 # CSC14005 - LIME on KDD 2016
 
+[![LIME CI](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/workflows/ci.yml/badge.svg)](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Tests](https://img.shields.io/badge/Recorded%20Tests-32%2F32-brightgreen)
+![Paper](https://img.shields.io/badge/Paper-KDD%202016-purple)
+![Algorithms](https://img.shields.io/badge/Algorithms-LIME%20%7C%20Text--LIME%20%7C%20SP--LIME-orange)
+
+
+
 Repository chứa mã nguồn triển khai LIME, Text-LIME, SP-LIME,
 các thí nghiệm bổ sung, kết quả thực nghiệm và unit tests.
 
@@ -97,3 +105,88 @@ are excluded. The maintenance patch does not run this uploader.
   silently changing the method, kernel or experimental seeds.
 - Manim reads saved metrics for the slide text. Narration audio and subtitle
   hashes check asset identity only; they do not prove semantic synchronization.
+
+## 9. Research scope
+
+Core reproduction and extension of Ribeiro et al. (KDD 2016):
+
+- Tabular LIME
+- Text-LIME
+- SP-LIME
+- LASSO-path feature selection
+- K-LASSO with weighted least-squares refitting
+
+Human-subject experiments are outside the reproduction scope.
+
+## 10. Experimental results
+
+| Metric | Result |
+|---|---:|
+| Tabular weighted R2 | 0.8573 |
+| Shortcut Top-1 | 94.79% |
+| Shortcut Top-4 | 100.00% |
+| Jaccard stability | 0.9700 |
+| Deployment accuracy before removal | 68.61% |
+| Deployment accuracy after removal | 86.76% |
+| Text-LIME held-out R2 | 0.2536 |
+| SP-LIME coverage B=10 | 76.30% |
+| Random coverage B=10 | 57.55% |
+| Recorded local unit tests | 32/32 PASS |
+
+## 11. Comparison with KDD 2016
+
+| Configuration | Dataset | Paper (%) | Group (%) | Gap (pp) |
+|---|---|---:|---:|---:|
+| original | 20 Newsgroups | 94.00 | 93.03 | -0.97 |
+| original | Religion | 57.30 | 58.21 | +0.91 |
+| cleaned_headers | 20 Newsgroups | 88.60 | 79.64 | -8.96 |
+| cleaned_headers | Religion | 69.00 | 64.91 | -4.09 |
+
+This comparison reproduces the classifier-accuracy
+trend in Section 6.2, not the original human study.
+
+## 12. K-LASSO benchmark
+
+- 96 cases across 8 dataset seeds.
+- 700 fitting perturbations per case.
+- 350 independent evaluation perturbations per case.
+- Maximum 4 explanatory features.
+
+| Method | Train R2 | Held-out R2 | Held-out MAE |
+|---|---:|---:|---:|
+| Ridge + Top-K | 0.873575 | 0.869838 | 0.066715 |
+| LASSO path + Ridge | 0.873582 | 0.869524 | 0.066805 |
+| K-LASSO + WLS | 0.873582 | 0.869522 | 0.066805 |
+
+The three methods achieve similar results.
+Statistical superiority has not been established.
+
+K-LASSO follows the feature-selection and least-squares
+refitting principle of Algorithm 1 in an adapted tabular setup.
+
+### Run benchmarks
+
+    py -3.13 Source/benchmark_lasso.py
+    py -3.13 Source/benchmark_k_lasso.py
+
+## 13. Continuous integration
+
+GitHub Actions checks Windows and Ubuntu with Python 3.13,
+pinned dependencies, syntax verification and unit tests.
+
+## 14. Limitations
+
+- Synthetic tabular experiments are adapted experiments.
+- Text-LIME has limited held-out local fidelity.
+- Local explanations do not establish causality.
+- SP-LIME coverage does not directly measure human trust.
+- Human-subject and image experiments are outside scope.
+- Archived results retain their original environments.
+
+## 15. Reference
+
+Ribeiro, Singh and Guestrin (2016).
+Why Should I Trust You? Explaining the Predictions
+of Any Classifier. KDD 2016.
+
+https://doi.org/10.1145/2939672.2939778
