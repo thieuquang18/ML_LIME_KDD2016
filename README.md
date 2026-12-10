@@ -1,4 +1,4 @@
-﻿# CSC14005 – GIẢI THÍCH DỰ ĐOÁN CỦA MÔ HÌNH HỌC MÁY BẰNG LIME
+# CSC14005 – GIẢI THÍCH DỰ ĐOÁN CỦA MÔ HÌNH HỌC MÁY BẰNG LIME
 
 **Đại học Quốc gia Thành phố Hồ Chí Minh**
 
@@ -27,7 +27,7 @@ các mô hình học máy hộp đen.
 Nhóm thực hiện tái lập cơ chế cốt lõi của bài báo KDD 2016,
 triển khai các phương pháp giải thích trên dữ liệu dạng bảng,
 dữ liệu văn bản và mở rộng thực nghiệm với SP-LIME,
-LASSO-path và K-LASSO.
+đường nghiệm LASSO và K-LASSO.
 
 Đồ án tập trung vào độ trung thành cục bộ, khả năng phát hiện
 đặc trưng tương quan giả, độ ổn định của lời giải thích
@@ -68,10 +68,10 @@ nếu Python 3.13 đã được thiết lập.
 
 | Thành phần | Nội dung |
 |---|---|
-| Source/ | Mã nguồn thuật toán và thực nghiệm |
+| [Source/](Source/README.md) | Mã nguồn thuật toán và thực nghiệm |
 | Source/tests/ | Các chương trình kiểm thử |
 | Source/results/ | Kết quả CSV, JSON và biểu đồ |
-| Manim/ | Mã nguồn trực quan hóa thuật toán |
+| [Manim/](Manim/README.md) | Mã nguồn trực quan hóa thuật toán |
 | Video/ | Tài nguyên âm thanh và phụ đề |
 | References/ | Bài báo gốc và đề đồ án |
 | .github/workflows/ | Cấu hình kiểm thử tự động |
@@ -109,7 +109,7 @@ của lần chạy tương ứng.
 
 ## 5. Kiểm thử mã nguồn
 
-Kiểm tra cú pháp và chạy toàn bộ unit tests:
+Kiểm tra cú pháp và chạy toàn bộ kiểm thử đơn vị:
 
     py -3.13 -m compileall -q Source Manim build_final_video.py
     py -3.13 -m pytest -q Source/tests
@@ -118,16 +118,16 @@ Kết quả kiểm thử phiên bản cuối:
 
 | Môi trường | Kết quả |
 |---|---|
-| Windows cục bộ | 32/32 PASS |
-| GitHub Actions – Windows | 32/32 PASS |
-| GitHub Actions – Ubuntu | 32/32 PASS |
+| Windows cục bộ | 32/32 đạt |
+| GitHub Actions – Windows | 32/32 đạt |
+| GitHub Actions – Ubuntu | 32/32 đạt |
 
 Các kiểm thử bao gồm:
 
 - Tính hợp lệ của đầu vào và đầu ra.
 - Tính xác định theo hạt giống ngẫu nhiên.
 - Độ trung thành của mô hình giải thích.
-- Lựa chọn đặc trưng bằng LASSO-path.
+- Lựa chọn đặc trưng bằng đường nghiệm LASSO.
 - Hồi quy Ridge có trọng số.
 - Bình phương tối thiểu có trọng số.
 - Thuật toán Text-LIME và SP-LIME.
@@ -189,16 +189,23 @@ nghiên cứu của Ribeiro và cộng sự (KDD 2016).
 
 | Phương pháp | Nội dung triển khai |
 |---|---|
-| Tabular LIME | Giải thích dự đoán trên dữ liệu dạng bảng |
+| LIME dạng bảng | Giải thích dự đoán trên dữ liệu dạng bảng |
 | Text-LIME | Giải thích dự đoán phân loại văn bản |
 | SP-LIME | Lựa chọn tập lời giải thích đại diện |
 | Ridge + Top-K | Lựa chọn đặc trưng theo hệ số Ridge |
-| LASSO-path | Lựa chọn đặc trưng theo đường chính quy hóa |
-| K-LASSO + WLS | LASSO-path kết hợp bình phương tối thiểu có trọng số |
+| đường nghiệm LASSO | Lựa chọn đặc trưng theo đường chính quy hóa |
+| K-LASSO + WLS | đường nghiệm LASSO kết hợp bình phương tối thiểu có trọng số |
 
-Biến thể LIME chính sử dụng Ridge + Top-K.
-K-LASSO được triển khai bổ sung để đối chứng với
-nguyên lý lựa chọn đặc trưng trong bài báo gốc.
+Biến thể LIME chính sử dụng Ridge + Top-K (chọn K đặc trưng có hệ số lớn nhất về trị tuyệt đối).
+K-LASSO được triển khai bổ sung để đối chứng với nguyên lý lựa chọn đặc trưng trong bài báo gốc.
+
+### Ghi chú kỹ thuật
+
+- LIME dạng bảng sử dụng ngưỡng độ lệch chuẩn 0,15, hệ số nhiễu Gaussian 0,70, hệ số phạt Ridge 0,02 và giới hạn xác suất lấy mẫu biến nhị phân.
+- Text-LIME sử dụng khoảng cách cosine trong [0, 1], độ rộng hàm nhân 0,25 và hệ số phạt Ridge 1,0.
+- TF-IDF chọn từ có ít nhất hai ký tự; thao tác loại từ tường minh vẫn hỗ trợ từ một ký tự. R² không xác định được lưu dưới dạng `null` và không được đưa vào giá trị trung bình.
+- Phân tích phát hiện biến giả và độ ổn định có chung trường hợp 15 với hạt giống nhiễu 2029 trong mỗi hạt giống dữ liệu; không gộp hai phân tích như các quan sát độc lập.
+- Mã băm âm thanh và phụ đề của Manim chỉ xác minh danh tính tệp, không chứng minh nội dung hoặc thời điểm đồng bộ.
 
 Nhóm không tuyên bố tái lập toàn bộ thực nghiệm
 hình ảnh hoặc nghiên cứu với người tham gia.
@@ -209,16 +216,16 @@ hình ảnh hoặc nghiên cứu với người tham gia.
 
 | Chỉ số đánh giá | Kết quả |
 |---|---:|
-| R² cục bộ trên dữ liệu bảng | 0,8573 |
-| Phát hiện biến giả Top-1 | 94,79% |
-| Phát hiện biến giả Top-4 | 100,00% |
+| R² cục bộ trên mẫu khớp của LIME dạng bảng | 0,8573 |
+| Biến giả đứng đầu | 94,79% |
+| Biến giả thuộc 4 đặc trưng được chọn | 100,00% |
 | Độ ổn định Jaccard | 0,9700 |
-| Accuracy triển khai trước khi loại biến giả | 68,61% |
-| Accuracy triển khai sau khi loại biến giả | 86,76% |
+| Độ chính xác triển khai trước khi loại biến giả | 68,61% |
+| Độ chính xác triển khai sau khi loại biến giả | 86,76% |
 | R² ngoài mẫu của Text-LIME | 0,2536 |
 | Độ bao phủ SP-LIME (B=10) | 76,30% |
 | Độ bao phủ chọn ngẫu nhiên (B=10) | 57,55% |
-| Kiểm thử phiên bản cuối | 32/32 PASS |
+| Kiểm thử phiên bản cuối | 32/32 đạt |
 
 ### 10.2. Hiệu quả khi phân phối dữ liệu thay đổi
 
@@ -259,13 +266,13 @@ trên 20 Newsgroups và tập dữ liệu Religion.
 |---|---|---:|---:|---:|
 | Nguyên bản | 20 Newsgroups | 94,00 | 93,03 | -0,97 |
 | Nguyên bản | Religion | 57,30 | 58,21 | +0,91 |
-| Làm sạch | 20 Newsgroups | 88,60 | 79,64 | -8,96 |
-| Làm sạch | Religion | 69,00 | 64,91 | -4,09 |
+| Bỏ phần đầu, chân và trích dẫn thư | 20 Newsgroups | 88,60 | 79,64 | -8,96 |
+| Bỏ phần đầu, chân và trích dẫn thư | Religion | 69,00 | 64,91 | -4,09 |
 
 Kết quả tái hiện được xu hướng thay đổi độ chính xác
 của mục 6.2 trong bài báo gốc.
 
-Sai khác xuất phát từ thiết lập dữ liệu, phương pháp
+Những yếu tố có thể giải thích sai khác gồm thiết lập dữ liệu, phương pháp
 tiền xử lý, cấu hình mô hình và môi trường thực nghiệm.
 
 Đây là đối chiếu kết quả phân loại, không phải tái lập
@@ -281,10 +288,10 @@ Thiết lập thực nghiệm:
 - 350 mẫu nhiễu độc lập dùng để đánh giá.
 - Tối đa 4 đặc trưng cho mỗi lời giải thích.
 
-| Phương pháp | R² huấn luyện | R² ngoài mẫu | MAE ngoài mẫu |
+| Phương pháp | R² huấn luyện | R² ngoài mẫu | Sai số tuyệt đối trung bình ngoài mẫu (MAE) |
 |---|---:|---:|---:|
 | Ridge + Top-K | 0,873575 | 0,869838 | 0,066715 |
-| LASSO-path + Ridge | 0,873582 | 0,869524 | 0,066805 |
+| đường nghiệm LASSO + Ridge | 0,873582 | 0,869524 | 0,066805 |
 | K-LASSO + WLS | 0,873582 | 0,869522 | 0,066805 |
 
 Cả ba phương pháp đều lựa chọn được biến tương quan giả
@@ -296,8 +303,8 @@ ngoài mẫu gần tương đương. Chưa đủ bằng chứng thống kê
 
 Kết quả chi tiết:
 
-- [LASSO benchmark](Source/results/lasso_benchmark.json)
-- [K-LASSO benchmark](Source/results/k_lasso_benchmark.json)
+- [Kết quả đối chứng LASSO](Source/results/lasso_benchmark.json)
+- [Kết quả đối chứng K-LASSO](Source/results/k_lasso_benchmark.json)
 - [Dữ liệu đối chứng CSV](Source/results/k_lasso_benchmark.csv)
 
 ## 13. Kiểm thử tự động và tích hợp liên tục
@@ -310,12 +317,12 @@ Quy trình kiểm tra gồm:
 1. Cài đặt các thư viện theo requirements.txt.
 2. Kiểm tra tính tương thích của thư viện.
 3. Kiểm tra cú pháp mã nguồn Python.
-4. Chạy toàn bộ 32 unit tests.
+4. Chạy toàn bộ 32 kiểm thử đơn vị.
 
-Phiên bản hoàn thiện đã vượt qua kiểm thử
-trên cả hai hệ điều hành.
+Phiên bản mã nguồn đã được xác nhận vượt qua 32/32 kiểm thử
+trên cả hai hệ điều hành tại [lần chạy đã xác minh](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/runs/48554531044).
 
-CI không thay thế việc chạy lại toàn bộ thực nghiệm
+Kiểm thử tự động không thay thế việc chạy lại toàn bộ thực nghiệm
 hoặc dựng lại video Manim.
 
 [Xem lịch sử kiểm thử GitHub Actions](https://github.com/thieuquang18/ML_LIME_KDD2016/actions)
@@ -328,7 +335,7 @@ hoặc dựng lại video Manim.
 - Lời giải thích cục bộ không chứng minh quan hệ nhân quả.
 - SP-LIME đo độ bao phủ, không trực tiếp đo niềm tin người dùng.
 - Chưa thực hiện nghiên cứu với người tham gia.
-- Chưa tái lập thực nghiệm Image-LIME.
+- Chưa tái lập thực nghiệm LIME trên hình ảnh.
 - Ridge + Top-K là biến thể điều chỉnh của nhóm.
 - K-LASSO được đối chứng trong thiết lập dữ liệu bảng.
 
@@ -339,12 +346,10 @@ nhằm đảm bảo tính minh bạch và trung thực khoa học.
 
 Ribeiro, M. T., Singh, S., và Guestrin, C. (2016).
 
-**"Why Should I Trust You?": Explaining the Predictions
-of Any Classifier.**
+**“Tại sao tôi nên tin bạn?”: Giải thích dự đoán của mọi mô hình phân loại.**
 
-Proceedings of the 22nd ACM SIGKDD International
-Conference on Knowledge Discovery and Data Mining,
-trang 1135–1144.
+Tên gốc: “Why Should I Trust You?”: Explaining the Predictions of Any Classifier.
+Kỷ yếu Hội nghị quốc tế ACM SIGKDD lần thứ 22 về khám phá tri thức và khai phá dữ liệu, trang 1135–1144.
 
 - [DOI: 10.1145/2939672.2939778](https://doi.org/10.1145/2939672.2939778)
 - [Bài báo gốc KDD 2016](References/LIME_KDD2016_Paper.pdf)
