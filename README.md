@@ -1,192 +1,369 @@
-# CSC14005 - LIME on KDD 2016
+# CSC14005 – GIẢI THÍCH DỰ ĐOÁN CỦA MÔ HÌNH HỌC MÁY BẰNG LIME
 
-[![LIME CI](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/workflows/ci.yml/badge.svg)](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/Python-3.13-blue)
-![Tests](https://img.shields.io/badge/Recorded%20Tests-32%2F32-brightgreen)
-![Paper](https://img.shields.io/badge/Paper-KDD%202016-purple)
-![Algorithms](https://img.shields.io/badge/Algorithms-LIME%20%7C%20Text--LIME%20%7C%20SP--LIME-orange)
+**Đại học Quốc gia Thành phố Hồ Chí Minh**
 
+**Trường Đại học Khoa học Tự nhiên – Khoa Công nghệ Thông tin**
 
+- Học phần: CSC14005 – Nhập môn Học máy
+- Nhóm thực hiện: Nhóm 9
+- Giảng viên phụ trách: Nguyễn Thanh Tình
+- Bài báo nghiên cứu: Ribeiro, Singh và Guestrin (KDD 2016)
 
-Repository chứa mã nguồn triển khai LIME, Text-LIME, SP-LIME,
-các thí nghiệm bổ sung, kết quả thực nghiệm và unit tests.
+## Thành viên nhóm
 
-Báo cáo chính: [Report.pdf](Report.pdf).
+| STT | Họ và tên | MSSV |
+|---:|---|---|
+| 1 | Thiều Quang (Nhóm trưởng) | 24127114 |
+| 2 | Nguyễn Hải Trọng | 24127311 |
+| 3 | Nguyễn Vũ Thiên Khanh | 24127416 |
+| 4 | Trương Hiển Long | 24127445 |
 
+## Giới thiệu đồ án
 
-## 1. Requirements
+Đồ án nghiên cứu phương pháp LIME (Local Interpretable
+Model-agnostic Explanations) nhằm giải thích dự đoán của
+các mô hình học máy hộp đen.
 
-- Windows 10/11
-- Python 3.13
-- pip
-- Internet cho các thí nghiệm dữ liệu văn bản
+Nhóm thực hiện tái lập cơ chế cốt lõi của bài báo KDD 2016,
+triển khai các phương pháp giải thích trên dữ liệu dạng bảng,
+dữ liệu văn bản và mở rộng thực nghiệm với SP-LIME,
+LASSO-path và K-LASSO.
 
-## 2. Installation
+Đồ án tập trung vào độ trung thành cục bộ, khả năng phát hiện
+đặc trưng tương quan giả, độ ổn định của lời giải thích
+và khả năng khái quát khi phân phối dữ liệu thay đổi.
 
-```powershell
-py -3.13 -m pip install -r requirements.txt
-```
+**Báo cáo chính thức:** [Report.pdf](Report.pdf)
 
-## 3. Project structure
+## 1. Yêu cầu môi trường
 
-- Source/: mã nguồn LIME, Text-LIME, SP-LIME.
-- Source/tests/: unit tests.
-- Source/results/: kết quả CSV, JSON và biểu đồ.
-- Manim/: mã nguồn hoạt họa.
-- References/: tài liệu tham khảo.
+- Windows 10/11 hoặc Ubuntu.
+- Python 3.13.
+- Trình quản lý thư viện pip.
+- Kết nối Internet cho thực nghiệm dữ liệu văn bản.
+- FFmpeg và FFprobe nếu cần dựng lại video.
+- Không bắt buộc sử dụng môi trường ảo.
 
-## 4. Run experiments
+Các thư viện chính:
 
-```powershell
-py -3.13 Source\run_experiments.py
-py -3.13 Source\additional_experiments.py
-py -3.13 Source\compare_paper_text.py
-py -3.13 Source\run_text_lime.py
-py -3.13 Source\run_sp_lime.py
-```
+| Thư viện | Phiên bản |
+|---|---|
+| NumPy | 2.3.5 |
+| SciPy | 1.17.0 |
+| scikit-learn | 1.8.0 |
+| Matplotlib | 3.10.8 |
+| Pytest | 9.2.0 |
 
-Lưu ý: compare_paper_text.py và run_text_lime.py cần Internet.
-Chạy run_text_lime.py trước run_sp_lime.py nếu chưa có dữ liệu đầu vào.
+## 2. Cài đặt thư viện
 
-## 5. Run tests
+Chạy từ thư mục gốc của đồ án:
 
-```powershell
-py -3.13 -m compileall -q Source Manim build_final_video.py
-py -3.13 -m pytest -q Source\tests
-```
+    py -3.13 -m pip install -r requirements.txt
+    py -3.13 -m pip check
 
-## 6. Environment information
+Trên Ubuntu, sử dụng python thay cho py -3.13
+nếu Python 3.13 đã được thiết lập.
 
-```powershell
-py -3.13 Source\capture_environment.py
-```
+## 3. Cấu trúc thư mục
 
-## 7. Optional video build
+| Thành phần | Nội dung |
+|---|---|
+| Source/ | Mã nguồn thuật toán và thực nghiệm |
+| Source/tests/ | Các chương trình kiểm thử |
+| Source/results/ | Kết quả CSV, JSON và biểu đồ |
+| Manim/ | Mã nguồn trực quan hóa thuật toán |
+| Video/ | Tài nguyên âm thanh và phụ đề |
+| References/ | Bài báo gốc và đề đồ án |
+| .github/workflows/ | Cấu hình kiểm thử tự động |
+| Report.pdf | Báo cáo chính thức |
+| requirements.txt | Danh sách thư viện |
+| README.md | Tài liệu hướng dẫn đồ án |
 
-Cần FFmpeg, FFprobe và các tài sản video cục bộ.
+## 4. Hướng dẫn chạy thực nghiệm
 
-```powershell
-py -3.13 -m pip install -r Manim\manim_requirements.txt
-.\Manim\BUILD_WINDOWS.cmd
-```
+### 4.1. Thực nghiệm LIME trên dữ liệu dạng bảng
 
-Các tài sản hỗ trợ dựng video được lưu trong thư mục Video/.
+    py -3.13 Source/run_experiments.py
+    py -3.13 Source/additional_experiments.py
 
-## 8. Optional W&B
+### 4.2. Thực nghiệm trên dữ liệu văn bản
 
-```powershell
-py -3.13 -m pip install wandb
-py -3.13 Source\log_wandb.py
-```
+    py -3.13 Source/compare_paper_text.py
+    py -3.13 Source/run_text_lime.py
 
-### W&B configuration
+### 4.3. Thực nghiệm SP-LIME
 
-Set `WANDB_ENTITY` in your local environment if a specific team is required;
-otherwise W&B uses its configured default. Importing `log_wandb.py` does not
-upload anything. Running it explicitly uploads only the allowlisted root-level
-results; Text-LIME and SP-LIME directories (including participant responses)
-are excluded. The maintenance patch does not run this uploader.
+    py -3.13 Source/run_sp_lime.py
 
-### Method and audit notes
-
-- This project implements an adapted Ridge + top-K surrogate, not original
-  K-LASSO. Tabular std floor 0.15, Gaussian noise scale 0.70, Ridge penalty 0.02,
-  and binary probability clipping are project design choices. Text uses
-  cosine distance in [0, 1], exponential width 0.25 and Ridge alpha 1.0;
-  0.75*sqrt(p) is a tabular library default, not a text requirement.
-- TF-IDF candidate tokens have at least two characters, but explicit word
-  removal supports one-character words as well. Undefined local R² is returned
-  as None/null (not 1.0); aggregate R² excludes undefined values.
-- Detection and stability share case 15/perturbation seed 2029 within each
-  dataset seed. The 96 detection cases remain distinct within each dataset;
-  the two analyses must not be pooled as independent observations.
-- Archived experiment results and the report describe their original runs.
-  The audit adds regression tests without overwriting those saved results or
-  silently changing the method, kernel or experimental seeds.
-- Manim reads saved metrics for the slide text. Narration audio and subtitle
-  hashes check asset identity only; they do not prove semantic synchronization.
-
-## 9. Research scope
-
-Core reproduction and extension of Ribeiro et al. (KDD 2016):
-
-- Tabular LIME
-- Text-LIME
-- SP-LIME
-- LASSO-path feature selection
-- K-LASSO with weighted least-squares refitting
-
-Human-subject experiments are outside the reproduction scope.
-
-## 10. Experimental results
-
-| Metric | Result |
-|---|---:|
-| Tabular weighted R2 | 0.8573 |
-| Shortcut Top-1 | 94.79% |
-| Shortcut Top-4 | 100.00% |
-| Jaccard stability | 0.9700 |
-| Deployment accuracy before removal | 68.61% |
-| Deployment accuracy after removal | 86.76% |
-| Text-LIME held-out R2 | 0.2536 |
-| SP-LIME coverage B=10 | 76.30% |
-| Random coverage B=10 | 57.55% |
-| Recorded local unit tests | 32/32 PASS |
-
-## 11. Comparison with KDD 2016
-
-| Configuration | Dataset | Paper (%) | Group (%) | Gap (pp) |
-|---|---|---:|---:|---:|
-| original | 20 Newsgroups | 94.00 | 93.03 | -0.97 |
-| original | Religion | 57.30 | 58.21 | +0.91 |
-| cleaned_headers | 20 Newsgroups | 88.60 | 79.64 | -8.96 |
-| cleaned_headers | Religion | 69.00 | 64.91 | -4.09 |
-
-This comparison reproduces the classifier-accuracy
-trend in Section 6.2, not the original human study.
-
-## 12. K-LASSO benchmark
-
-- 96 cases across 8 dataset seeds.
-- 700 fitting perturbations per case.
-- 350 independent evaluation perturbations per case.
-- Maximum 4 explanatory features.
-
-| Method | Train R2 | Held-out R2 | Held-out MAE |
-|---|---:|---:|---:|
-| Ridge + Top-K | 0.873575 | 0.869838 | 0.066715 |
-| LASSO path + Ridge | 0.873582 | 0.869524 | 0.066805 |
-| K-LASSO + WLS | 0.873582 | 0.869522 | 0.066805 |
-
-The three methods achieve similar results.
-Statistical superiority has not been established.
-
-K-LASSO follows the feature-selection and least-squares
-refitting principle of Algorithm 1 in an adapted tabular setup.
-
-### Run benchmarks
+### 4.4. Thực nghiệm đối chứng K-LASSO
 
     py -3.13 Source/benchmark_lasso.py
     py -3.13 Source/benchmark_k_lasso.py
 
-## 13. Continuous integration
+Cần chạy Text-LIME trước SP-LIME nếu chưa có dữ liệu
+lời giải thích đầu vào.
 
-GitHub Actions checks Windows and Ubuntu with Python 3.13,
-pinned dependencies, syntax verification and unit tests.
+Kết quả thực nghiệm được lưu tại Source/results/.
+Các kết quả đã công bố được giữ cùng thông tin môi trường
+của lần chạy tương ứng.
 
-## 14. Limitations
+## 5. Kiểm thử mã nguồn
 
-- Synthetic tabular experiments are adapted experiments.
-- Text-LIME has limited held-out local fidelity.
-- Local explanations do not establish causality.
-- SP-LIME coverage does not directly measure human trust.
-- Human-subject and image experiments are outside scope.
-- Archived results retain their original environments.
+Kiểm tra cú pháp và chạy toàn bộ unit tests:
 
-## 15. Reference
+    py -3.13 -m compileall -q Source Manim build_final_video.py
+    py -3.13 -m pytest -q Source/tests
 
-Ribeiro, Singh and Guestrin (2016).
-Why Should I Trust You? Explaining the Predictions
-of Any Classifier. KDD 2016.
+Kết quả kiểm thử phiên bản cuối:
 
-https://doi.org/10.1145/2939672.2939778
+| Môi trường | Kết quả |
+|---|---|
+| Windows cục bộ | 32/32 PASS |
+| GitHub Actions – Windows | 32/32 PASS |
+| GitHub Actions – Ubuntu | 32/32 PASS |
+
+Các kiểm thử bao gồm:
+
+- Tính hợp lệ của đầu vào và đầu ra.
+- Tính xác định theo hạt giống ngẫu nhiên.
+- Độ trung thành của mô hình giải thích.
+- Lựa chọn đặc trưng bằng LASSO-path.
+- Hồi quy Ridge có trọng số.
+- Bình phương tối thiểu có trọng số.
+- Thuật toán Text-LIME và SP-LIME.
+- Kiểm thử hồi quy đối với các lỗi đã phát hiện.
+
+Nhật ký kiểm thử:
+[verification_final.txt](Source/results/verification_final.txt).
+
+## 6. Ghi nhận môi trường thực nghiệm
+
+    py -3.13 Source/capture_environment.py
+
+Thông tin môi trường giúp xác định phiên bản Python,
+thư viện và hệ thống được sử dụng khi chạy chương trình.
+
+Các thực nghiệm đã lưu có thể được thực hiện trong những
+môi trường khác nhau. Nhóm không thay đổi thông tin phiên bản
+của các kết quả lịch sử.
+
+## 7. Trực quan hóa bằng Manim
+
+Nhóm sử dụng Manim để xây dựng video giải thích nguyên lý,
+quy trình thuật toán và kết quả thực nghiệm.
+
+Cài đặt thư viện và dựng lại video trên Windows:
+
+    py -3.13 -m pip install -r Manim/manim_requirements.txt
+    .\Manim\BUILD_WINDOWS.cmd
+
+Video được xây dựng với 12 phân cảnh, độ phân giải
+1920 x 1080 và tốc độ 30 khung hình/giây.
+
+Tài nguyên âm thanh, phụ đề và thông tin thời gian
+được lưu trong thư mục Video/.
+
+Video hoàn chỉnh được cung cấp qua YouTube tại mục 16.
+
+## 8. Theo dõi thực nghiệm bằng Weights & Biases
+
+Weights & Biases (W&B) được sử dụng để ghi nhận,
+quản lý và đối chiếu kết quả thực nghiệm.
+
+Đây là thành phần tùy chọn, không bắt buộc khi chạy
+các thuật toán chính.
+
+    py -3.13 -m pip install wandb
+    py -3.13 Source/log_wandb.py
+
+Chương trình chỉ tải lên các kết quả được cho phép.
+Dữ liệu phản hồi người tham gia không được tải lên.
+
+Có thể thiết lập biến môi trường WANDB_ENTITY
+để xác định nhóm làm việc phù hợp.
+
+## 9. Phạm vi nghiên cứu và phương pháp
+
+Đồ án lựa chọn hình thức tái lập cốt lõi và mở rộng
+nghiên cứu của Ribeiro và cộng sự (KDD 2016).
+
+| Phương pháp | Nội dung triển khai |
+|---|---|
+| Tabular LIME | Giải thích dự đoán trên dữ liệu dạng bảng |
+| Text-LIME | Giải thích dự đoán phân loại văn bản |
+| SP-LIME | Lựa chọn tập lời giải thích đại diện |
+| Ridge + Top-K | Lựa chọn đặc trưng theo hệ số Ridge |
+| LASSO-path | Lựa chọn đặc trưng theo đường chính quy hóa |
+| K-LASSO + WLS | LASSO-path kết hợp bình phương tối thiểu có trọng số |
+
+Biến thể LIME chính sử dụng Ridge + Top-K.
+K-LASSO được triển khai bổ sung để đối chứng với
+nguyên lý lựa chọn đặc trưng trong bài báo gốc.
+
+Nhóm không tuyên bố tái lập toàn bộ thực nghiệm
+hình ảnh hoặc nghiên cứu với người tham gia.
+
+## 10. Kết quả thực nghiệm
+
+### 10.1. Tổng hợp kết quả chính
+
+| Chỉ số đánh giá | Kết quả |
+|---|---:|
+| R² cục bộ trên dữ liệu bảng | 0,8573 |
+| Phát hiện biến giả Top-1 | 94,79% |
+| Phát hiện biến giả Top-4 | 100,00% |
+| Độ ổn định Jaccard | 0,9700 |
+| Accuracy triển khai trước khi loại biến giả | 68,61% |
+| Accuracy triển khai sau khi loại biến giả | 86,76% |
+| R² ngoài mẫu của Text-LIME | 0,2536 |
+| Độ bao phủ SP-LIME (B=10) | 76,30% |
+| Độ bao phủ chọn ngẫu nhiên (B=10) | 57,55% |
+| Kiểm thử phiên bản cuối | 32/32 PASS |
+
+### 10.2. Hiệu quả khi phân phối dữ liệu thay đổi
+
+![Kết quả thực nghiệm](Source/results/accuracy.png)
+
+Việc loại bỏ đặc trưng tương quan giả giúp độ chính xác
+trên tập triển khai tăng 18,15 điểm phần trăm
+trong thiết lập dữ liệu mô phỏng của nhóm.
+
+### 10.3. Giải thích dự đoán cục bộ
+
+![Giải thích LIME](Source/results/lime_weights.png)
+
+LIME giúp nhận diện các đặc trưng được mô hình sử dụng
+mạnh tại vùng lân cận của một dự đoán.
+
+### 10.4. Khảo sát độ nhạy
+
+![Khảo sát độ nhạy](Source/results/sensitivity.png)
+
+### 10.5. Độ ổn định và khả năng phát hiện biến giả
+
+![Độ ổn định](Source/results/robustness.png)
+
+### 10.6. Đánh giá SP-LIME
+
+![Độ bao phủ SP-LIME](Source/results/sp_lime/coverage.png)
+
+SP-LIME đạt độ bao phủ cao hơn phương pháp lựa chọn
+ngẫu nhiên tại các mức ngân sách được khảo sát.
+
+## 11. Đối chiếu với bài báo KDD 2016
+
+Nhóm thực hiện đối chiếu độ chính xác phân loại
+trên 20 Newsgroups và tập dữ liệu Religion.
+
+| Cấu hình | Dữ liệu | Bài báo (%) | Nhóm (%) | Sai lệch (điểm %) |
+|---|---|---:|---:|---:|
+| Nguyên bản | 20 Newsgroups | 94,00 | 93,03 | -0,97 |
+| Nguyên bản | Religion | 57,30 | 58,21 | +0,91 |
+| Làm sạch | 20 Newsgroups | 88,60 | 79,64 | -8,96 |
+| Làm sạch | Religion | 69,00 | 64,91 | -4,09 |
+
+Kết quả tái hiện được xu hướng thay đổi độ chính xác
+của mục 6.2 trong bài báo gốc.
+
+Sai khác xuất phát từ thiết lập dữ liệu, phương pháp
+tiền xử lý, cấu hình mô hình và môi trường thực nghiệm.
+
+Đây là đối chiếu kết quả phân loại, không phải tái lập
+toàn bộ nghiên cứu với người tham gia của tác giả.
+
+## 12. Thực nghiệm đối chứng K-LASSO
+
+Thiết lập thực nghiệm:
+
+- 96 trường hợp giải thích.
+- 8 hạt giống ngẫu nhiên.
+- 700 mẫu nhiễu dùng để khớp mô hình giải thích.
+- 350 mẫu nhiễu độc lập dùng để đánh giá.
+- Tối đa 4 đặc trưng cho mỗi lời giải thích.
+
+| Phương pháp | R² huấn luyện | R² ngoài mẫu | MAE ngoài mẫu |
+|---|---:|---:|---:|
+| Ridge + Top-K | 0,873575 | 0,869838 | 0,066715 |
+| LASSO-path + Ridge | 0,873582 | 0,869524 | 0,066805 |
+| K-LASSO + WLS | 0,873582 | 0,869522 | 0,066805 |
+
+Cả ba phương pháp đều lựa chọn được biến tương quan giả
+trong 100% trường hợp khảo sát.
+
+Kết quả cho thấy ba phương pháp có độ trung thành
+ngoài mẫu gần tương đương. Chưa đủ bằng chứng thống kê
+để kết luận phương pháp nào vượt trội.
+
+Kết quả chi tiết:
+
+- [LASSO benchmark](Source/results/lasso_benchmark.json)
+- [K-LASSO benchmark](Source/results/k_lasso_benchmark.json)
+- [Dữ liệu đối chứng CSV](Source/results/k_lasso_benchmark.csv)
+
+## 13. Kiểm thử tự động và tích hợp liên tục
+
+GitHub Actions được sử dụng để tự động kiểm tra mã nguồn
+trên Windows và Ubuntu với Python 3.13.
+
+Quy trình kiểm tra gồm:
+
+1. Cài đặt các thư viện theo requirements.txt.
+2. Kiểm tra tính tương thích của thư viện.
+3. Kiểm tra cú pháp mã nguồn Python.
+4. Chạy toàn bộ 32 unit tests.
+
+Phiên bản hoàn thiện đã vượt qua kiểm thử
+trên cả hai hệ điều hành.
+
+CI không thay thế việc chạy lại toàn bộ thực nghiệm
+hoặc dựng lại video Manim.
+
+[Xem lịch sử kiểm thử GitHub Actions](https://github.com/thieuquang18/ML_LIME_KDD2016/actions)
+
+## 14. Hạn chế và hướng phát triển
+
+- Dữ liệu tín dụng là dữ liệu tổng hợp, không phải dữ liệu thực tế.
+- Việc sinh nhiễu độc lập có thể phá vỡ quan hệ giữa các biến.
+- Text-LIME vẫn có độ trung thành ngoài mẫu còn hạn chế.
+- Lời giải thích cục bộ không chứng minh quan hệ nhân quả.
+- SP-LIME đo độ bao phủ, không trực tiếp đo niềm tin người dùng.
+- Chưa thực hiện nghiên cứu với người tham gia.
+- Chưa tái lập thực nghiệm Image-LIME.
+- Ridge + Top-K là biến thể điều chỉnh của nhóm.
+- K-LASSO được đối chứng trong thiết lập dữ liệu bảng.
+
+Các kết quả âm và giới hạn thực nghiệm được giữ nguyên
+nhằm đảm bảo tính minh bạch và trung thực khoa học.
+
+## 15. Tài liệu tham khảo
+
+Ribeiro, M. T., Singh, S., và Guestrin, C. (2016).
+
+**"Why Should I Trust You?": Explaining the Predictions
+of Any Classifier.**
+
+Proceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining,
+trang 1135–1144.
+
+- [DOI: 10.1145/2939672.2939778](https://doi.org/10.1145/2939672.2939778)
+- [Bài báo gốc KDD 2016](References/LIME_KDD2016_Paper.pdf)
+- [Đề đồ án CSC14005](References/CSC14005_Course_Project.pdf)
+- [Mã nguồn thực nghiệm của tác giả](https://github.com/marcotcr/lime-experiments)
+- [Tài liệu scikit-learn](https://scikit-learn.org/)
+- [Tài liệu Manim](https://docs.manim.community/)
+
+## 16. Liên kết đồ án
+
+| Thành phần | Đường dẫn |
+|---|---|
+| Kho mã nguồn GitHub | [Xem toàn bộ đồ án](https://github.com/thieuquang18/ML_LIME_KDD2016) |
+| Video thuyết trình YouTube | [Xem video Manim](https://www.youtube.com/watch?v=7r4DEWiFIFM) |
+| Báo cáo chính thức | [Report.pdf](Report.pdf) |
+| Kiểm thử tự động | [GitHub Actions](https://github.com/thieuquang18/ML_LIME_KDD2016/actions) |
+
+---
+
+**Nhóm 9 – CSC14005 – Nhập môn Học máy**
+
+**Trường Đại học Khoa học Tự nhiên – ĐHQG TP.HCM, 2026.**
