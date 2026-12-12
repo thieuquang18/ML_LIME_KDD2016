@@ -1,0 +1,10 @@
+Revision verification: 2026-12-12
+Python: 3.13.5
+NumPy: 2.3.5
+SciPy: 1.17.0
+scikit-learn: 1.8.0
+Matplotlib: 3.10.8
+pytest: 9.0.2
+Compileall: PASS
+Pytest: 32 passed in 1.69s
+Scope: Documentation and packaging revisions; no algorithm implementation or saved experiment result was changed.

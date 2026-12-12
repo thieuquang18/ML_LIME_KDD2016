@@ -37,6 +37,8 @@ py -3.13 Source/benchmark_k_lasso.py
 
 Các thực nghiệm văn bản cần kết nối Internet. Chạy Text-LIME trước SP-LIME nếu chưa có lời giải thích đầu vào. Các kết quả lưu sẵn thuộc những lần thực nghiệm tương ứng; chạy lại có thể cập nhật tệp kết quả.
 
+Lưu ý về môi trường: `results/summary.json` của thực nghiệm bảng chính ghi Python 3.13.1, NumPy 2.5.4 và scikit-learn 1.9.1; `results/text_lime/summary.json` ghi Python 3.12.14, NumPy 2.3.5 và scikit-learn 1.8.0; `results/k_lasso_benchmark.json` ghi Python 3.13.17, NumPy 2.3.5 và scikit-learn 1.8.0. Đây là các lần chạy lịch sử riêng biệt, không phải một môi trường duy nhất. `requirements.txt` mô tả môi trường cài đặt/kiểm thử hiện tại. Xem phần Bổ sung 3 trong `Report.pdf` để biết cách diễn giải các kết quả này.
+
 ## 3. Kiểm thử
 
 ```powershell
@@ -44,7 +46,7 @@ py -3.13 -m compileall -q Source
 py -3.13 -m pytest -q Source/tests
 ```
 
-Phiên bản mã nguồn đã xác minh đạt 32/32 kiểm thử trên Windows và Ubuntu. Xem [nhật ký kiểm thử cục bộ](results/verification_final.txt) và [lần chạy kiểm thử tự động](https://github.com/thieuquang18/ML_LIME_KDD2016/actions/runs/48554531044).
+Lần xác minh phiên bản cuối trước khi rà soát được ghi trong [verification_final.txt](results/verification_final.txt): Python 3.13.17, biên dịch thành công và 32/32 kiểm thử đạt. Sau khi cập nhật tài liệu/đóng gói ngày 12/12/2026, nhóm chạy lại compileall và unit tests, tiếp tục đạt 32/32; cấu hình lần rà soát được ghi riêng trong [verification_review_20261212.txt](results/verification_review_20261212.txt). GitHub Actions được cấu hình chạy trên Windows và Ubuntu; xem [lịch sử Actions](https://github.com/thieuquang18/ML_LIME_KDD2016/actions).
 
 ## 4. Kết quả thực nghiệm
 

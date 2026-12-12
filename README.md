@@ -103,9 +103,11 @@ nếu Python 3.13 đã được thiết lập.
 Cần chạy Text-LIME trước SP-LIME nếu chưa có dữ liệu
 lời giải thích đầu vào.
 
-Kết quả thực nghiệm được lưu tại Source/results/.
-Các kết quả đã công bố được giữ cùng thông tin môi trường
-của lần chạy tương ứng.
+Kết quả thực nghiệm được lưu tại Source/results/. Các tệp JSON
+summary ghi lại phiên bản thư viện tại từng lần chạy. Những kết quả
+đã lưu không mặc nhiên được tạo bằng cùng một môi trường với
+requirements.txt; xem ma trận môi trường ở Mục 6 và phần Bổ sung 3
+trong Report.pdf trước khi so sánh hoặc chạy lại.
 
 ## 5. Kiểm thử mã nguồn
 
@@ -133,8 +135,9 @@ Các kiểm thử bao gồm:
 - Thuật toán Text-LIME và SP-LIME.
 - Kiểm thử hồi quy đối với các lỗi đã phát hiện.
 
-Nhật ký kiểm thử:
-[verification_final.txt](Source/results/verification_final.txt).
+Nhật ký kiểm thử phiên bản gốc đã xác minh: [verification_final.txt](Source/results/verification_final.txt).
+
+Sau khi rà soát và cập nhật tài liệu/đóng gói ngày 12/12/2026, nhóm đã chạy lại compileall và toàn bộ unit tests: 32/32 đạt. Môi trường lần rà soát này (Python 3.13.5, pytest 9.0.2) được ghi riêng tại [verification_review_20261212.txt](Source/results/verification_review_20261212.txt); không ghi đè nhật ký của lần xác minh trước.
 
 ## 6. Ghi nhận môi trường thực nghiệm
 
@@ -143,9 +146,9 @@ Nhật ký kiểm thử:
 Thông tin môi trường giúp xác định phiên bản Python,
 thư viện và hệ thống được sử dụng khi chạy chương trình.
 
-Các thực nghiệm đã lưu có thể được thực hiện trong những
-môi trường khác nhau. Nhóm không thay đổi thông tin phiên bản
-của các kết quả lịch sử.
+Các kết quả lịch sử được tạo trong những môi trường khác nhau; không gộp chúng thành một cấu hình duy nhất. Cụ thể: thực nghiệm bảng chính ghi Python 3.13.1, NumPy 2.5.4 và scikit-learn 1.9.1; thực nghiệm Text-LIME ghi Python 3.12.14, NumPy 2.3.5 và scikit-learn 1.8.0; đối chứng K-LASSO và kiểm thử cuối dùng Python 3.13.17, NumPy 2.3.5 và scikit-learn 1.8.0.
+
+requirements.txt là môi trường khai báo để cài đặt và kiểm thử mã nguồn hiện tại, không phải bản ghi ngược của mọi lần chạy lịch sử. Chạy lại có thể tạo số liệu khác do khác phiên bản thư viện hoặc môi trường. Xem phần Bổ sung 3 trong Report.pdf để biết chi tiết.
 
 ## 7. Trực quan hóa bằng Manim
 
@@ -239,8 +242,7 @@ trong thiết lập dữ liệu mô phỏng của nhóm.
 
 ![Giải thích LIME](Source/results/lime_weights.png)
 
-LIME giúp nhận diện các đặc trưng được mô hình sử dụng
-mạnh tại vùng lân cận của một dự đoán.
+LIME giúp nhận diện các đặc trưng được mô hình sử dụng mạnh tại vùng lân cận của một dự đoán. Với ví dụ lưu trong summary.json, mô hình hộp đen cho xác suất 0,8980 còn surrogate cho 0,7826 tại chính x (sai khác tuyệt đối 0,11536, tương đương 11,54 điểm phần trăm). R² có trọng số 0,9237 được tính trên 1.400 mẫu nhiễu dùng để khớp, nên mô tả độ khớp trên vùng lân cận đã lấy mẫu chứ không khẳng định sai số tại x bằng 0 hoặc là điểm số kiểm tra độc lập. Xem phần Bổ sung 1 trong Report.pdf.
 
 ### 10.4. Khảo sát độ nhạy
 

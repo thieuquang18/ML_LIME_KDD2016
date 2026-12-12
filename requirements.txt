@@ -1,6 +1,7 @@
-﻿# Windows project environment: Python 3.13.17
-# Supplementary Linux Text-LIME experiment:
-# Python 3.12.14 (see Source/results/text_lime/summary.json)
+# Declared environment for the current source tree and final validation.
+# Python 3.13.17 is recorded in Source/results/verification_final.txt.
+# Historical result files may have been generated under other versions;
+# see Report.pdf Appendix C before comparing a fresh run with saved outputs.
 numpy==2.3.5
 scipy==1.17.0
 scikit-learn==1.8.0
